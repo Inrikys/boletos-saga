@@ -1,0 +1,419 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Boleto Saga
+meta:
+  id: wrk_8bc04d4aa29246808570ff19b6d14f58
+  created: 1796694089860
+  modified: 1796694089860
+  description: ""
+collection:
+  - name: Consultar Boleto
+    meta:
+      id: fld_24a84b301e624a43988ae1db6e946398
+      created: 1796697844659
+      modified: 1796697867000
+      sortKey: -1796697844659
+      description: ""
+    children:
+      - name: Cenários de erro
+        meta:
+          id: fld_4f363b85c7d647f394f440aa2b783899
+          created: 1796697875890
+          modified: 1796697875890
+          sortKey: -1796697875890
+          description: ""
+        children:
+          - url: localhost:8080/boletos/consulta
+            name: Módulo 10 — último dígito do 1º bloco alterado de 7 para 8
+            meta:
+              id: req_c903566dfdc542f2885120eb4da57d89
+              created: 1796697892327
+              modified: 1796698914240
+              isPrivate: false
+              description: ""
+              sortKey: -1796697894776
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "34197206983347712054853316662807526530000100000"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: Módulo 11 — 33º dígito alterado de 5 para 6
+            meta:
+              id: req_e687ccd4c2c54d598ae9bcc02dba3477
+              created: 1796697944862
+              modified: 1796698930096
+              isPrivate: false
+              description: ""
+              sortKey: -1796697881915
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "34197206973347712054853316662807626530000100000"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: 44 dígitos inválido (5º dígito alterado de 5 para 9)
+            meta:
+              id: req_e405b42ba85c46ffb4860d51e1eba0a1
+              created: 1796697977075
+              modified: 1796698955806
+              isPrivate: false
+              description: ""
+              sortKey: -1796697875484.5
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "34199265300001000007206933477120545331666280"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: boleto de arrecadação (48 dígitos — último DV do 1º bloco alterado de 8
+              para 9)
+            meta:
+              id: req_620d87f5e66f4c24a875560a3dea3a15
+              created: 1796698980882
+              modified: 1796698985695
+              isPrivate: false
+              description: ""
+              sortKey: -1782743003943.25
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "836200000019500000481009000000000013000000000013"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: Tamanho inválido (46 dígitos — fora de 44, 47 ou 48)
+            meta:
+              id: req_e8e65eb8a7fb43a49c07cb462e88b5ef
+              created: 1796699001100
+              modified: 1796699007137
+              isPrivate: false
+              description: ""
+              sortKey: -1775765568172.625
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "3419720697334771205485331666280752653000010000"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: Caracteres não numéricos após normalização (letras no meio do código)
+            meta:
+              id: req_371b1a1985d343a88ccc0a39bd0fdc0f
+              created: 1796699021038
+              modified: 1796699024258
+              isPrivate: false
+              description: ""
+              sortKey: -1772276850287.3125
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "3419720697334771205485331666280752653000010000A"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: "Campo em branco / vazio:"
+            meta:
+              id: req_b8942704c39944d2b7268cd967963703
+              created: 1796699043324
+              modified: 1796699050359
+              isPrivate: false
+              description: ""
+              sortKey: -1770532491344.6562
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "   "
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Cenários de sucesso
+        meta:
+          id: fld_6c074a1dfb684a45a4c0634abd2b8b95
+          created: 1796698865994
+          modified: 1796698865994
+          sortKey: -1796698865994
+          description: ""
+        children:
+          - url: localhost:8080/boletos/consulta
+            name: Consultar Boleto - Tam 44
+            meta:
+              id: req_9bd5cbd8ef5b4573be7b6cc90ba4d73e
+              created: 1796694098324
+              modified: 1796698868627
+              isPrivate: false
+              description: ""
+              sortKey: -1796698868575
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "34195265300001000007206933477120545331666280"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: Linha digitável - Tam 47
+            meta:
+              id: req_d4aa21a9427f42e581aabd2eb4dbf274
+              created: 1796698099828
+              modified: 1796698870083
+              isPrivate: false
+              description: ""
+              sortKey: -1796698868675
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"codigo": "34197206973347712054853316662807526530000100000"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: Linha digitável - Formatada com pontos (teste RF01)
+            meta:
+              id: req_cc025e44d319441ca42e596c108afdf2
+              created: 1796698316724
+              modified: 1796698871677
+              isPrivate: false
+              description: ""
+              sortKey: -1796698868775
+            method: POST
+            body:
+              mimeType: application/json
+              text: >-
+                {
+                  "codigo": "34197.20697 33477.120548 53316.662807 5 26530000100000"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: Linha digitável - Tam 48 - prefixo 8 módulo 10
+            meta:
+              id: req_6bf1253747e94f7cb38e9d97a10cbc94
+              created: 1796698385431
+              modified: 1796698873265
+              isPrivate: false
+              description: ""
+              sortKey: -1796698868875
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "836600000019000000000000000000000000000000000000"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: localhost:8080/boletos/consulta
+            name: "Arrecadação correspondente (44 dígitos — extraído da linha de 48 acima):"
+            meta:
+              id: req_912bd4c475404331b72fd277f55a42b3
+              created: 1796698470151
+              modified: 1796698874845
+              isPrivate: false
+              description: ""
+              sortKey: -1796698868975
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "codigo": "83600000015000048100000000001000000000001000"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.3.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_2538e0cba0e9b993c3d08b9138521ed3eaf45808
+    created: 1796694089867
+    modified: 1796694089867
+environments:
+  name: Base Environment
+  meta:
+    id: env_2538e0cba0e9b993c3d08b9138521ed3eaf45808
+    created: 1796694089864
+    modified: 1796694089864
+    isPrivate: false
