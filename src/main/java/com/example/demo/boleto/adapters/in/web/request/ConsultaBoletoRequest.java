@@ -1,7 +1,7 @@
-package com.example.demo.adapters.in.web.request;
+package com.example.demo.boleto.adapters.in.web.request;
 
-import com.example.demo.adapters.in.web.annotations.CodigoBoleto;
-import com.example.demo.application.utils.BoletoUtil;
+import com.example.demo.boleto.adapters.in.web.annotations.CodigoBoleto;
+import com.example.demo.boleto.application.utils.BoletoUtil;
 
 import java.util.Optional;
 

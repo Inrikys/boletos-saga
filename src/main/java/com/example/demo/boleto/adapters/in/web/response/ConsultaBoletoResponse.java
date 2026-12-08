@@ -1,6 +1,6 @@
-package com.example.demo.adapters.in.web.response;
+package com.example.demo.boleto.adapters.in.web.response;
 
-import com.example.demo.application.domain.Boleto;
+import com.example.demo.boleto.application.domain.Boleto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 

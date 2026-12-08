@@ -1,6 +1,6 @@
-package com.example.demo.adapters.in.web.annotations;
+package com.example.demo.boleto.adapters.in.web.annotations;
 
-import com.example.demo.adapters.in.web.validators.CodigoBoletoConstraintValidator;
+import com.example.demo.boleto.adapters.in.web.validators.CodigoBoletoConstraintValidator;
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
 

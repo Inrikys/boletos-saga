@@ -1,4 +1,4 @@
-package com.example.demo.adapters.in.web.response;
+package com.example.demo.boleto.adapters.in.web.response;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

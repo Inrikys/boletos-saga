@@ -1,6 +1,6 @@
-package com.example.demo.application.domain;
+package com.example.demo.boleto.application.domain;
 
-import com.example.demo.application.utils.BoletoUtil;
+import com.example.demo.boleto.application.utils.BoletoUtil;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

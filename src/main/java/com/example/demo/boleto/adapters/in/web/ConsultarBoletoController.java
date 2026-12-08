@@ -1,9 +1,9 @@
-package com.example.demo.adapters.in.web;
+package com.example.demo.boleto.adapters.in.web;
 
-import com.example.demo.adapters.in.web.request.ConsultaBoletoRequest;
-import com.example.demo.adapters.in.web.response.ConsultaBoletoResponse;
-import com.example.demo.application.domain.Boleto;
-import com.example.demo.application.usecase.ConsultarBoletoUseCase;
+import com.example.demo.boleto.adapters.in.web.request.ConsultaBoletoRequest;
+import com.example.demo.boleto.adapters.in.web.response.ConsultaBoletoResponse;
+import com.example.demo.boleto.application.domain.Boleto;
+import com.example.demo.boleto.application.usecase.ConsultarBoletoUseCase;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

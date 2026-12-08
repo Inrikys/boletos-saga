@@ -1,6 +1,6 @@
-package com.example.demo.application.utils;
+package com.example.demo.boleto.application.utils;
 
-import com.example.demo.application.domain.DadosCodigo;
+import com.example.demo.boleto.application.domain.DadosCodigo;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

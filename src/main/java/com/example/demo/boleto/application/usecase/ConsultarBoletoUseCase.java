@@ -1,6 +1,6 @@
-package com.example.demo.application.usecase;
+package com.example.demo.boleto.application.usecase;
 
-import com.example.demo.application.domain.Boleto;
+import com.example.demo.boleto.application.domain.Boleto;
 
 public class ConsultarBoletoUseCase {
 

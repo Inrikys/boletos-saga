@@ -1,6 +1,6 @@
-package com.example.demo.adapters.in.web.validators;
+package com.example.demo.boleto.adapters.in.web.validators;
 
-import static com.example.demo.application.utils.BoletoUtil.*;
+import static com.example.demo.boleto.application.utils.BoletoUtil.*;
 
 public final class CodigoBoletoValidator {
 

@@ -1,6 +1,6 @@
-package com.example.demo.config;
+package com.example.demo.boleto.config;
 
-import com.example.demo.application.usecase.ConsultarBoletoUseCase;
+import com.example.demo.boleto.application.usecase.ConsultarBoletoUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
