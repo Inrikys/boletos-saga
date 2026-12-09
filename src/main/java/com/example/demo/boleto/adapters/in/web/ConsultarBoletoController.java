@@ -18,7 +18,6 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/boletos")
-@Tag(name = "Boletos", description = "Validação matemática (Módulo 10/11) e consulta de dados do boleto")
 public class ConsultarBoletoController {
 
     private final ConsultarBoletoUseCase consultarBoletoUseCase;

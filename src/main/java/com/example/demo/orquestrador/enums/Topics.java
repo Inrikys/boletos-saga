@@ -1,0 +1,23 @@
+package com.example.demo.orquestrador.enums;
+
+public enum Topics {
+
+    START_SAGA("boleto.pagamento.iniciado"),
+    BASE_ORCHESTRATOR("boleto.orchestrator"),
+    SALDO_RESERVAR("saldo.reservar"),
+    SALDO_COMPENSAR("saldo.compensar"),
+    LIQUIDACAO_EXECUTAR("liquidacao.executar"),
+    RECONCILIACAO_PENDENTE("saga.reconciliacao"),
+    NOTIFY_ENDING("boleto.pagamento.finalizado");
+
+    private final String topic;
+
+    Topics(String topic) {
+        this.topic = topic;
+    }
+
+    public String getTopic() {
+        return topic;
+    }
+
+}

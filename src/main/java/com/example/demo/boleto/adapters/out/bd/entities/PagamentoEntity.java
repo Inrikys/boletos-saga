@@ -1,0 +1,71 @@
+package com.example.demo.boleto.adapters.out.bd.entities;
+
+import com.example.demo.boleto.application.domain.Pagamento;
+import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "tb_pagamentos")
+public class PagamentoEntity {
+
+    @Id
+    @Column(name = "id", nullable = false, updatable = false)
+    private UUID id;
+
+    @Embedded
+    private BoletoEmbeddable boleto;
+
+    @Column(name = "id_conta_pagador", nullable = false)
+    private String idContaPagador;
+
+    @Column(name = "idempotency_key", nullable = false, unique = true)
+    private String idempotencyKey;
+
+    @Column(name = "data_hora_pagamento", nullable = false)
+    private LocalDateTime dataHoraPagamento;
+
+    protected PagamentoEntity() {
+    }
+
+    public static PagamentoEntity from(Pagamento pagamento) {
+        PagamentoEntity entity = new PagamentoEntity();
+        entity.id = pagamento.getId();
+        entity.boleto = BoletoEmbeddable.from(pagamento.getBoleto());
+        entity.idContaPagador = pagamento.getIdContaPagador();
+        entity.idempotencyKey = pagamento.getIdempotencyKey();
+        entity.dataHoraPagamento = pagamento.getDataHoraPagamento();
+        return entity;
+    }
+
+    public Pagamento toDomain() {
+        return new Pagamento(
+                id,
+                boleto.toDomain(),
+                idContaPagador,
+                idempotencyKey,
+                dataHoraPagamento
+        );
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public BoletoEmbeddable getBoleto() {
+        return boleto;
+    }
+
+    public String getIdContaPagador() {
+        return idContaPagador;
+    }
+
+    public String getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public LocalDateTime getDataHoraPagamento() {
+        return dataHoraPagamento;
+    }
+}
