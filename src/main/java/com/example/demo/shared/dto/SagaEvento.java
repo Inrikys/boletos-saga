@@ -1,10 +1,8 @@
 package com.example.demo.shared.dto;
 
-import com.example.demo.orquestrador.model.Event;
 import com.example.demo.shared.enums.EstadoSaga;
 import com.example.demo.shared.enums.OrigemEvento;
 import com.example.demo.shared.enums.SagaStatus;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -13,9 +11,9 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-public record Evento(
+public record SagaEvento(
         UUID id,
-        UUID correlationId,
+        UUID sagaId,
         String idempotencyKey,
         EstadoSaga estadoSaga,
         SagaStatus status,
@@ -25,16 +23,6 @@ public record Evento(
         Instant criadoEm
 ) {
 
-    // TODO: Tratar exception
-    public static Evento fromJson(String json) {
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            return objectMapper.readValue(json, Evento.class);
-        } catch (Exception ex) {
-            return null;
-        }
-    }
-
     public static Builder builder() {
         return new Builder();
     }
@@ -42,7 +30,7 @@ public record Evento(
     public Builder toBuilder() {
         return new Builder()
                 .id(this.id)
-                .correlationId(this.correlationId)
+                .sagaId(this.sagaId)
                 .idempotencyKey(this.idempotencyKey)
                 .estadoSaga(this.estadoSaga)
                 .status(this.status)
@@ -54,7 +42,7 @@ public record Evento(
 
     public static final class Builder {
         private UUID id = UUID.randomUUID();
-        private UUID correlationId;
+        private UUID sagaId;
         private String idempotencyKey;
         private EstadoSaga estadoSaga;
         private SagaStatus status;
@@ -71,8 +59,8 @@ public record Evento(
             return this;
         }
 
-        public Builder correlationId(UUID correlationId) {
-            this.correlationId = correlationId;
+        public Builder sagaId(UUID sagaId) {
+            this.sagaId = sagaId;
             return this;
         }
 
@@ -116,17 +104,18 @@ public record Evento(
             return this;
         }
 
-        public Evento build() {
+        public SagaEvento build() {
             Objects.requireNonNull(id, "id é obrigatório");
-            Objects.requireNonNull(correlationId, "correlationId é obrigatório");
+            Objects.requireNonNull(sagaId, "sagaId é obrigatório");
+            Objects.requireNonNull(idempotencyKey, "idempotencyKey é obrigatório");
             Objects.requireNonNull(estadoSaga, "estadoSaga é obrigatório");
             Objects.requireNonNull(status, "status é obrigatório");
             Objects.requireNonNull(origemEvento, "origemEvento é obrigatório");
             Objects.requireNonNull(criadoEm, "criadoEm é obrigatório");
 
-            return new Evento(
+            return new SagaEvento(
                     id,
-                    correlationId,
+                    sagaId,
                     idempotencyKey,
                     estadoSaga,
                     status,
