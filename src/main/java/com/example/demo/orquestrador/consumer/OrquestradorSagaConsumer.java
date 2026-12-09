@@ -2,6 +2,7 @@ package com.example.demo.orquestrador.consumer;
 
 import com.example.demo.orquestrador.model.Event;
 import com.example.demo.orquestrador.saga.OrquestradorSaga;
+import com.example.demo.shared.dto.Evento;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -24,8 +25,8 @@ public class OrquestradorSagaConsumer {
     )
     public void consumeStartSagaEvent(String payload) {
         log.info("Evento recebido {} no tópico start-saga", payload);
-        Event event = Event.toEvent(payload);
-        orquestradorSaga.startSaga(event);
+        Evento evento = Evento.fromJson(payload);
+        orquestradorSaga.startSaga(evento);
     }
 
 

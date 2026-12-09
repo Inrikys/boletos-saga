@@ -1,8 +1,10 @@
 package com.example.demo.shared.dto;
 
+import com.example.demo.orquestrador.model.Event;
 import com.example.demo.shared.enums.EstadoSaga;
 import com.example.demo.shared.enums.OrigemEvento;
 import com.example.demo.shared.enums.SagaStatus;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -22,6 +24,16 @@ public record Evento(
         ErroEventoPayload erro,
         Instant criadoEm
 ) {
+
+    // TODO: Tratar exception
+    public static Evento fromJson(String json) {
+        try {
+            ObjectMapper objectMapper = new ObjectMapper();
+            return objectMapper.readValue(json, Evento.class);
+        } catch (Exception ex) {
+            return null;
+        }
+    }
 
     public static Builder builder() {
         return new Builder();
