@@ -80,7 +80,7 @@ public class SagaEventoEntity {
         this.criadoEm = criadoEm;
     }
 
-    public static SagaEventoEntity fromEvento(SagaEvento sagaEvento) {
+    public static SagaEventoEntity fromSagaEvento(SagaEvento sagaEvento) {
         Objects.requireNonNull(sagaEvento, "evento não pode ser nulo");
 
         UUID pagamentoId = sagaEvento.pagamento() != null
@@ -102,7 +102,7 @@ public class SagaEventoEntity {
         );
     }
 
-    public SagaEvento toEvento() {
+    public SagaEvento toSagaEvento() {
         return SagaEventoFactory.fromJson(this.payload);
     }
 

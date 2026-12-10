@@ -94,8 +94,8 @@ public record SagaEvento(
             return this;
         }
 
-        public Builder erro(String codigo, String mensagem) {
-            this.erro = new ErroEventoPayload(codigo, mensagem);
+        public Builder erro(String codigoErro, String mensagem) {
+            this.erro = new ErroEventoPayload(codigoErro, mensagem);
             return this;
         }
 
@@ -202,7 +202,7 @@ public record SagaEvento(
     }
 
     public record ErroEventoPayload(
-            String codigo,
+            String codigoErro,
             String mensagem
     ) {}
 }

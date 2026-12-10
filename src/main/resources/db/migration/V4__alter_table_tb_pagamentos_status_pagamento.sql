@@ -1,0 +1,2 @@
+ALTER TABLE tb_pagamentos
+    ADD COLUMN status_pagamento VARCHAR(30) NOT NULL DEFAULT 'PROCESSANDO';

@@ -3,6 +3,7 @@ package com.example.demo.shared.factory;
 import com.example.demo.boleto.application.domain.Pagamento;
 import com.example.demo.shared.dto.SagaEvento;
 import com.example.demo.shared.dto.SagaEvento.DadosPagamentoPayload;
+import com.example.demo.shared.dto.SagaEvento.ErroEventoPayload;
 import com.example.demo.shared.enums.EstadoSaga;
 import com.example.demo.shared.enums.OrigemEvento;
 import com.example.demo.shared.enums.SagaStatus;
@@ -13,6 +14,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -23,7 +25,6 @@ public final class SagaEventoFactory {
             .registerModule(new JavaTimeModule())
             // evita que datas sejam serializadas como timestamps numéricos
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-
 
     private SagaEventoFactory() {
     }
@@ -47,6 +48,7 @@ public final class SagaEventoFactory {
         }
     }
 
+    // --- 1. INÍCIO DA SAGA (BOLETO_SERVICE -> boleto.pagamento.iniciado) ---
     public static SagaEvento criarEventoInicial(Pagamento pagamento, UUID sagaId) {
         Objects.requireNonNull(pagamento, "pagamento é obrigatório");
         Objects.requireNonNull(sagaId, "sagaId é obrigatório");
@@ -62,12 +64,118 @@ public final class SagaEventoFactory {
                 .build();
 
         return SagaEvento.builder()
+                .id(UUID.randomUUID())
                 .sagaId(sagaId)
                 .idempotencyKey(pagamento.getIdempotencyKey())
                 .estadoSaga(EstadoSaga.RECEBIDO)
                 .status(SagaStatus.PROCESSING)
                 .origemEvento(OrigemEvento.BOLETO_SERVICE)
                 .pagamento(payload)
+                .criadoEm(Instant.now())
                 .build();
+    }
+
+    public static SagaEvento criarEventoBoletoValidado(SagaEvento anterior) {
+        return transicaoSucesso(anterior, EstadoSaga.VALIDADO, SagaStatus.SUCCESS, OrigemEvento.VALIDACAO_PAGAMENTO);
+    }
+
+    public static SagaEvento criarEventoBoletoInvalido(SagaEvento anterior, String codigoErro, String mensagemErro) {
+        return transicaoErro(anterior, EstadoSaga.REJEITADO, SagaStatus.FAIL, OrigemEvento.VALIDACAO_PAGAMENTO, codigoErro, mensagemErro);
+    }
+
+    // --- 3. RESERVA DE SALDO ---
+    public static SagaEvento criarEventoSaldoReservado(SagaEvento anterior) {
+        return transicaoSucesso(anterior, EstadoSaga.SALDO_RESERVADO, SagaStatus.SUCCESS, OrigemEvento.SALDO_SERVICE);
+    }
+
+    public static SagaEvento criarEventoFalhaReservaSaldo(SagaEvento anterior, String codigoErro, String mensagemErro) {
+        return transicaoErro(anterior, EstadoSaga.REJEITADO, SagaStatus.FAIL, OrigemEvento.SALDO_SERVICE, codigoErro, mensagemErro);
+    }
+
+    // --- 4. LIQUIDAÇÃO BANCÁRIA ---
+    public static SagaEvento criarEventoBoletoLiquidado(SagaEvento anterior) {
+        return transicaoSucesso(anterior, EstadoSaga.LIQUIDACAO_ENVIADA, SagaStatus.SUCCESS, OrigemEvento.LIQUIDACAO_SERVICE);
+    }
+
+    public static SagaEvento criarEventoFalhaLiquidacao(SagaEvento anterior, String codigoErro, String mensagemErro) {
+        return transicaoErro(anterior, EstadoSaga.LIQUIDACAO_ENVIADA, SagaStatus.FAIL, OrigemEvento.LIQUIDACAO_SERVICE, codigoErro, mensagemErro);
+    }
+
+    // --- 6. ENCERRAMENTO DA SAGA (boleto.pagamento.finalizado) ---
+    public static SagaEvento criarEventoPagamentoConcluido(SagaEvento anterior) {
+        return transicaoSucesso(anterior, EstadoSaga.CONCLUIDO, SagaStatus.SUCCESS, OrigemEvento.ORCHESTRATOR);
+    }
+
+//    public static SagaEvento criarEventoPagamentoCancelado(SagaEvento anterior, boolean houveCompensacao) {
+//        Objects.requireNonNull(anterior, "evento anterior é obrigatório");
+//        SagaStatus statusFinal = houveCompensacao ? SagaStatus.COMPENSATED : SagaStatus.FAIL;
+//
+//        return SagaEvento.builder()
+//                .id(UUID.randomUUID())
+//                .sagaId(anterior.sagaId())
+//                .idempotencyKey(gerarChaveEtapa(anterior.sagaId(), statusFinal))
+//                .estadoSaga(EstadoSaga.REJEITADO)
+//                .status(statusFinal)
+//                .origemEvento(OrigemEvento.ORCHESTRATOR)
+//                .pagamento(anterior.pagamento())
+//                .erro(anterior.erro())
+//                .criadoEm(Instant.now())
+//                .build();
+//    }
+
+    // --- 7. RECONCILIAÇÃO / TIMEOUT (saga.reconciliacao) ---
+    public static SagaEvento criarEventoTimeout(SagaEvento ultimoEvento) {
+        return transicaoErro(
+                ultimoEvento,
+                EstadoSaga.REJEITADO,
+                SagaStatus.TIMEOUT,
+                OrigemEvento.ORCHESTRATOR,
+                "SAGA_TIMEOUT",
+                "Tempo limite excedido aguardando retorno da etapa: " + ultimoEvento.estadoSaga()
+        );
+    }
+
+    // --- HELPERS INTERNOS ---
+    private static SagaEvento transicaoSucesso(SagaEvento anterior,
+                                               EstadoSaga proximoEstado,
+                                               SagaStatus status,
+                                               OrigemEvento origem) {
+        Objects.requireNonNull(anterior, "evento anterior é obrigatório");
+        return SagaEvento.builder()
+                .id(UUID.randomUUID())
+                .sagaId(anterior.sagaId())
+                .idempotencyKey(gerarChaveEtapa(anterior.sagaId(), proximoEstado))
+                .estadoSaga(proximoEstado)
+                .status(status)
+                .origemEvento(origem)
+                .pagamento(anterior.pagamento())
+                .criadoEm(Instant.now())
+                .build();
+    }
+
+    private static SagaEvento transicaoErro(SagaEvento anterior,
+                                            EstadoSaga proximoEstado,
+                                            SagaStatus status,
+                                            OrigemEvento origem,
+                                            String codigoErro,
+                                            String mensagemErro) {
+        Objects.requireNonNull(anterior, "evento anterior é obrigatório");
+        ErroEventoPayload erroPayload = new ErroEventoPayload(codigoErro, mensagemErro);
+
+        return SagaEvento.builder()
+                .id(UUID.randomUUID())
+                .sagaId(anterior.sagaId())
+                .idempotencyKey(gerarChaveEtapa(anterior.sagaId(), proximoEstado))
+                .estadoSaga(proximoEstado)
+                .status(status)
+                .origemEvento(origem)
+                .pagamento(anterior.pagamento())
+                .erro(erroPayload)
+                .criadoEm(Instant.now())
+                .build();
+    }
+
+    private static String gerarChaveEtapa(UUID sagaId, EstadoSaga estado) {
+        return sagaId + ":" + estado.name();
     }
 }

@@ -4,6 +4,7 @@ public enum Topics {
 
     START_SAGA("boleto.pagamento.iniciado"),
     BASE_ORCHESTRATOR("boleto.orchestrator"),
+    PAGAMENTO_VALIDAR("pagamento.validar"),
     SALDO_RESERVAR("saldo.reservar"),
     SALDO_COMPENSAR("saldo.compensar"),
     LIQUIDACAO_EXECUTAR("liquidacao.executar"),
