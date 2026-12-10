@@ -7,7 +7,9 @@ CREATE TABLE saga_eventos (
     status VARCHAR(30) NOT NULL,
     origem_evento VARCHAR(50) NOT NULL,
     payload JSONB NOT NULL,
-    criado_em TIMESTAMP WITH TIME ZONE NOT NULL
+    criado_em TIMESTAMP WITH TIME ZONE NOT NULL,
+
+    CONSTRAINT uk_saga_eventos_idempotency_key UNIQUE (idempotency_key)
 );
 
 CREATE INDEX idx_saga_eventos_saga_id ON saga_eventos (saga_id, criado_em DESC);
