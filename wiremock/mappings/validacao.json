@@ -1,0 +1,42 @@
+{
+  "mappings": [
+    {
+      "priority": 1,
+      "request": {
+        "method": "POST",
+        "urlPath": "/validacoes",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$[?(@.codigoNormalizado =~ /.*999$/)]"
+          }
+        ]
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "valido": false,
+          "motivo": "Boleto rejeitado na validação externa (simulação)"
+        }
+      }
+    },
+    {
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPath": "/validacoes"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "valido": true
+        }
+      }
+    }
+  ]
+}

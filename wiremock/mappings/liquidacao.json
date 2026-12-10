@@ -1,0 +1,80 @@
+{
+  "mappings": [
+    {
+      "priority": 1,
+      "request": {
+        "method": "POST",
+        "urlPath": "/liquidacoes",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$[?(@.idContaPagador == 'conta-falha-liquidacao')]"
+          }
+        ]
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "status": "FALHA_CONFIRMADA",
+          "motivo": "Liquidação recusada pelo banco destino (Cenário A)"
+        }
+      }
+    },
+    {
+      "priority": 1,
+      "request": {
+        "method": "POST",
+        "urlPath": "/liquidacoes",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$[?(@.idContaPagador == 'conta-timeout-liquidacao')]"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "fixedDelayMilliseconds": 5000,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "status": "LIQUIDADO"
+        }
+      }
+    },
+    {
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPath": "/liquidacoes"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "status": "LIQUIDADO"
+        }
+      }
+    },
+    {
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/liquidacoes/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "status": "LIQUIDADO"
+        }
+      }
+    }
+  ]
+}

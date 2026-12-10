@@ -404,6 +404,207 @@ collection:
                 send: true
                 store: true
               rebuildPath: true
+  - name: Pagamentos (Saga)
+    meta:
+      id: fld_pagamentos_saga_001
+      created: 1796700000000
+      modified: 1796700000000
+      sortKey: -1796700000000
+      description: "Endpoints de pagamento e cenários de falha/idempotência da Saga"
+    children:
+      - url: localhost:8080/pagamentos
+        name: Criar pagamento (Sucesso)
+        meta:
+          id: req_pag_sucesso_001
+          created: 1796700001000
+          modified: 1796700001000
+          isPrivate: false
+          description: "Inicia pagamento de boleto válido de forma assíncrona (retorna 202 Accepted com Location /{sagaId})"
+          sortKey: -1796700001000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-12345",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: "idem-key-sucesso-001"
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos/{{ _.sagaId }}
+        name: Consultar status da Saga (GET /pagamentos/{sagaId})
+        meta:
+          id: req_pag_status_001
+          created: 1796700002000
+          modified: 1796700002000
+          isPrivate: false
+          description: "Consulta o último evento salvo na tabela saga_eventos (retorna status, etapa, motivo)"
+          sortKey: -1796700002000
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos
+        name: Cenário A — Falha confirmada de liquidação (Compensação)
+        meta:
+          id: req_pag_cenario_a_001
+          created: 1796700003000
+          modified: 1796700003000
+          isPrivate: false
+          description: "Simula reserva de saldo bem-sucedida e falha confirmada na liquidação para disparar compensação única"
+          sortKey: -1796700003000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-falha-liquidacao",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: "idem-key-cenario-a-001"
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos
+        name: Cenário B — Timeout / resposta perdida na liquidação (Reconciliação)
+        meta:
+          id: req_pag_cenario_b_001
+          created: 1796700004000
+          modified: 1796700004000
+          isPrivate: false
+          description: "Simula timeout/resposta perdida na liquidação; deve registrar AGUARDANDO_RECONCILIACAO sem compensar prematuramente"
+          sortKey: -1796700004000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-timeout-liquidacao",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: "idem-key-cenario-b-001"
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos
+        name: Cenário C — Reenvio com mesma Idempotency-Key e mesmo payload
+        meta:
+          id: req_pag_cenario_c_001
+          created: 1796700005000
+          modified: 1796700005000
+          isPrivate: false
+          description: "Reenvia a mesma Idempotency-Key e mesmo payload; deve recuperar a mesma operação sem duplicar efeitos"
+          sortKey: -1796700005000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-12345",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: "idem-key-sucesso-001"
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos
+        name: Cenário D — Mesma Idempotency-Key com payload divergente (Rejeição)
+        meta:
+          id: req_pag_cenario_d_001
+          created: 1796700006000
+          modified: 1796700006000
+          isPrivate: false
+          description: "Envia a mesma Idempotency-Key com payload diferente; deve ser rejeitado (409 Conflict). Para testar concorrência, dispare o request de Sucesso em paralelo."
+          sortKey: -1796700006000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-99999",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: "idem-key-sucesso-001"
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
 cookieJar:
   name: Default Jar
   meta:

@@ -1,0 +1,42 @@
+{
+  "mappings": [
+    {
+      "priority": 1,
+      "request": {
+        "method": "POST",
+        "urlPath": "/saldo/reservar",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$[?(@.idContaPagador == 'conta-sem-saldo')]"
+          }
+        ]
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reservado": false,
+          "motivo": "Saldo insuficiente para reserva (simulação)"
+        }
+      }
+    },
+    {
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPath": "/saldo/reservar"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reservado": true
+        }
+      }
+    }
+  ]
+}
