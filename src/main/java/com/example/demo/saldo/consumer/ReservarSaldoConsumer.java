@@ -1,35 +1,47 @@
 package com.example.demo.saldo.consumer;
 
+import com.example.demo.saldo.producer.ReservarSaldoProducer;
 import com.example.demo.shared.dto.SagaEvento;
+import com.example.demo.shared.factory.SagaEventoFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ReservarSaldoConsumer {
 
     private static final Logger log = LoggerFactory.getLogger(ReservarSaldoConsumer.class);
 
     private final KafkaTemplate<String, String> kafkaTemplate;
+    private final ReservarSaldoProducer producer;
 
-    public ReservarSaldoConsumer(KafkaTemplate<String, String> kafkaTemplate) {
+    public ReservarSaldoConsumer(KafkaTemplate<String, String> kafkaTemplate, ReservarSaldoProducer producer) {
         this.kafkaTemplate = kafkaTemplate;
+        this.producer = producer;
     }
 
     @KafkaListener(
             groupId = "${spring.kafka.consumer.group-id}",
-            topics = "${spring.kafka.topic.saldo-reservar}"
+            topics = "${app.kafka.topics.saldo-reservar}"
     )
-    public void reservarSaldo(SagaEvento evento) {
+    public void reservarSaldo(String payload, Acknowledgment ack) {
 
-        log.info("Reservando saldo. SagaId: {}", evento.sagaId());
+        SagaEvento sagaEvento = SagaEventoFactory.fromJson(payload);
 
-//        // 3. Devolve resposta para boleto.orchestrator
-//        SagaEvento resposta = reservado
-//                ? sagaEventoFactory.sucesso(evento, OrigemEvento.SALDO, EstadoSaga.SALDO_RESERVADO)
-//                : sagaEventoFactory.erro(evento, OrigemEvento.SALDO, EstadoSaga.FALHA_RESERVA_SALDO, "SALDO_INSUFICIENTE");
-//
-//        kafkaTemplate.send(Topics.ORCHESTRATOR.getNome(), evento.sagaId().toString(), resposta);
+        try {
+            SagaEvento eventoSaldoReservado = SagaEventoFactory.criarEventoSaldoReservado(sagaEvento);
+            this.producer.enviar(eventoSaldoReservado);
+            ack.acknowledge();
+        } catch (Exception e) {
+            SagaEvento eventoFalhaReservaSaldo = SagaEventoFactory.criarEventoFalhaReservaSaldo(sagaEvento,
+                    "ERRO_RESERVAR_SALDO", e.getMessage());
+
+            this.producer.enviar(eventoFalhaReservaSaldo);
+            ack.acknowledge();
+        }
     }
 
 }

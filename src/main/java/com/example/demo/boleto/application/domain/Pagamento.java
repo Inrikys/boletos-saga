@@ -53,4 +53,7 @@ public class Pagamento {
     public StatusPagamento getStatusPagamento() {
         return statusPagamento;
     }
+    public String getCodigoNormalizado(){
+        return boleto.getCodigoNormalizado();
+    }
 }

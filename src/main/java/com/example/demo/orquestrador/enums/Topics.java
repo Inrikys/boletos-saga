@@ -9,7 +9,7 @@ public enum Topics {
     SALDO_COMPENSAR("saldo.compensar"),
     LIQUIDACAO_EXECUTAR("liquidacao.executar"),
     RECONCILIACAO_PENDENTE("saga.reconciliacao"),
-    NOTIFY_ENDING("boleto.pagamento.finalizado");
+    FINALIZAR("boleto.pagamento.finalizado");
 
     private final String topic;
 

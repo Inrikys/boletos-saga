@@ -66,7 +66,7 @@ public final class SagaEventoFactory {
         return SagaEvento.builder()
                 .id(UUID.randomUUID())
                 .sagaId(sagaId)
-                .idempotencyKey(pagamento.getIdempotencyKey())
+                .idempotencyKey(sagaId + ":" + EstadoSaga.RECEBIDO)
                 .estadoSaga(EstadoSaga.RECEBIDO)
                 .status(SagaStatus.PROCESSING)
                 .origemEvento(OrigemEvento.BOLETO_SERVICE)
@@ -76,7 +76,7 @@ public final class SagaEventoFactory {
     }
 
     public static SagaEvento criarEventoBoletoValidado(SagaEvento anterior) {
-        return transicaoSucesso(anterior, EstadoSaga.VALIDADO, SagaStatus.SUCCESS, OrigemEvento.VALIDACAO_PAGAMENTO);
+        return transicaoSucesso(anterior, EstadoSaga.VALIDADO, SagaStatus.PROCESSING, OrigemEvento.VALIDACAO_PAGAMENTO);
     }
 
     public static SagaEvento criarEventoBoletoInvalido(SagaEvento anterior, String codigoErro, String mensagemErro) {
@@ -85,7 +85,7 @@ public final class SagaEventoFactory {
 
     // --- 3. RESERVA DE SALDO ---
     public static SagaEvento criarEventoSaldoReservado(SagaEvento anterior) {
-        return transicaoSucesso(anterior, EstadoSaga.SALDO_RESERVADO, SagaStatus.SUCCESS, OrigemEvento.SALDO_SERVICE);
+        return transicaoSucesso(anterior, EstadoSaga.SALDO_RESERVADO, SagaStatus.PROCESSING, OrigemEvento.SALDO_SERVICE);
     }
 
     public static SagaEvento criarEventoFalhaReservaSaldo(SagaEvento anterior, String codigoErro, String mensagemErro) {

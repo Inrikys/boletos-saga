@@ -23,4 +23,12 @@ public record CriarPagamentoBoletoRequest(
 
         return new Pagamento(boleto, idContaPagador, idempotencyKey);
     }
+
+    public Pagamento toPagamento(String idempotencyKey, String pagamentoId) {
+        String codigoNormalizado = BoletoUtil.normalizarCodigo(codigo)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Código é obrigatório"));
+        Boleto boleto = new Boleto(codigoNormalizado, "Henrique Pereira de Sousa");
+
+        return new Pagamento(boleto, idContaPagador, idempotencyKey);
+    }
 }

@@ -24,27 +24,25 @@ public final class MatrizSaga {
     public static final TransicaoSaga[] REGRAS_TRANSICAO = {
             // 0. Entrada vinda do Boleto Service (boleto.pagamento.iniciado -> Orquestrador)
             new TransicaoSaga(BOLETO_SERVICE, RECEBIDO, PAGAMENTO_VALIDAR),
-            new TransicaoSaga(BOLETO_SERVICE, REJEITADO, NOTIFY_ENDING),
+            new TransicaoSaga(BOLETO_SERVICE, REJEITADO, FINALIZAR),
 
             // 1. Validação do Boleto -> Reserva de Saldo ou Rejeição
             new TransicaoSaga(VALIDACAO_PAGAMENTO, VALIDADO, SALDO_RESERVAR),
-            new TransicaoSaga(VALIDACAO_PAGAMENTO, REJEITADO, NOTIFY_ENDING),
+            new TransicaoSaga(VALIDACAO_PAGAMENTO, REJEITADO, FINALIZAR),
             new TransicaoSaga(ORCHESTRATOR, VALIDADO, SALDO_RESERVAR),
-            new TransicaoSaga(ORCHESTRATOR, REJEITADO, NOTIFY_ENDING),
+            new TransicaoSaga(ORCHESTRATOR, REJEITADO, FINALIZAR),
 
             // 2. Resposta do Saldo -> Envio para Liquidação, Rejeição, Reconciliação ou Compensação concluída
-            new TransicaoSaga(SALDO_SERVICE, LIQUIDACAO_ENVIADA, LIQUIDACAO_EXECUTAR),
-            new TransicaoSaga(SALDO_SERVICE, REJEITADO, NOTIFY_ENDING),
-            new TransicaoSaga(SALDO_SERVICE, AGUARDANDO_RECONCILIACAO, RECONCILIACAO_PENDENTE),
-            new TransicaoSaga(SALDO_SERVICE, COMPENSADO, NOTIFY_ENDING),
+            new TransicaoSaga(SALDO_SERVICE, SALDO_RESERVADO, LIQUIDACAO_EXECUTAR),
+            new TransicaoSaga(SALDO_SERVICE, REJEITADO, FINALIZAR),
 
             // 3. Resposta da Liquidação -> Conclusão, Compensação (Cenário A) ou Reconciliação (Cenário B)
-            new TransicaoSaga(LIQUIDACAO_SERVICE, CONCLUIDO, NOTIFY_ENDING),
+            new TransicaoSaga(LIQUIDACAO_SERVICE, LIQUIDACAO_ENVIADA, FINALIZAR),
             new TransicaoSaga(LIQUIDACAO_SERVICE, COMPENSANDO_SALDO, SALDO_COMPENSAR),
             new TransicaoSaga(LIQUIDACAO_SERVICE, AGUARDANDO_RECONCILIACAO, RECONCILIACAO_PENDENTE),
 
             // 4. Retorno do Job/Consumer de Reconciliação (Cenário B resolvido posteriormente)
-            new TransicaoSaga(ORCHESTRATOR, COMPENSADO, NOTIFY_ENDING),
+            new TransicaoSaga(ORCHESTRATOR, COMPENSADO, FINALIZAR),
             new TransicaoSaga(ORCHESTRATOR, AGUARDANDO_RECONCILIACAO, RECONCILIACAO_PENDENTE)
     };
 

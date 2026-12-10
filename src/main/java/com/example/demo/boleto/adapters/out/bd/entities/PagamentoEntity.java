@@ -31,6 +31,8 @@ public class PagamentoEntity {
     @Column(name = "data_hora_pagamento", nullable = false)
     private LocalDateTime dataHoraPagamento;
 
+    // TODO data_hora_pagamento_finalizado
+
     protected PagamentoEntity() {
     }
 
@@ -75,6 +77,15 @@ public class PagamentoEntity {
     public StatusPagamento getStatusPagamento() {
         return statusPagamento;
     }
+
+    public void finalizarComSucesso() {
+        this.statusPagamento = StatusPagamento.FINALIZADO;
+    }
+
+    public void finalizarComFalha() {
+        this.statusPagamento = StatusPagamento.FALHOU;
+    }
+
 
     public LocalDateTime getDataHoraPagamento() {
         return dataHoraPagamento;
