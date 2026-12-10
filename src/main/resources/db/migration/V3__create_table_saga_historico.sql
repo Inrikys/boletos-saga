@@ -1,8 +1,8 @@
 CREATE TABLE saga_eventos (
     id UUID PRIMARY KEY,
     saga_id UUID NOT NULL,
-    pagamento_id UUID,
-    idempotency_key VARCHAR(255),
+    pagamento_id UUID NOT NULL,
+    idempotency_key VARCHAR(255) NOT NULL,
     estado_saga VARCHAR(50) NOT NULL,
     status VARCHAR(30) NOT NULL,
     origem_evento VARCHAR(50) NOT NULL,
