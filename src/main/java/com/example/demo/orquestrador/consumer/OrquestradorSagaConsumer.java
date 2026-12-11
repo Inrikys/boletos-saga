@@ -78,4 +78,28 @@ public class OrquestradorSagaConsumer {
         ack.acknowledge();
     }
 
+    @KafkaListener(
+            groupId = "${spring.kafka.consumer.group-id}",
+            topics = "${app.kafka.topics.fim-orchestrator}"
+    )
+    public void finalizarOrquestrador(String payload, Acknowledgment ack) {
+        log.info("Evento recebido no tópico fim-orchestrator, payload: {}", payload);
+
+        SagaEvento sagaEvento;
+        try {
+            sagaEvento = SagaEventoFactory.fromJson(payload);
+        } catch (EventoDesserializacaoException ex) {
+            log.error("Poison pill descartada no start-saga. Enviando para DLT ({}). Payload: {}",
+                    baseOrquestradorDltTopic, payload, ex);
+            kafkaTemplate.send(baseOrquestradorDltTopic, payload);
+            ack.acknowledge();
+            return;
+        }
+
+        SagaEvento sagaFinalizado = SagaEventoFactory.finalizarSaga(sagaEvento);
+
+        orquestradorSaga.orquestrarSaga(sagaFinalizado);
+        ack.acknowledge();
+    }
+
 }

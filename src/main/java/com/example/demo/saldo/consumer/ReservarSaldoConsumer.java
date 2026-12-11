@@ -43,7 +43,7 @@ public class ReservarSaldoConsumer {
 
     @RetryableTopic(
             attempts = "4",
-            backoff = @Backoff(delay = 1000, multiplier = 2.0),
+            backoff = @Backoff(delay = 1000, multiplier = 1.2),
             include = {HttpServerErrorException.class}
     )
     @KafkaListener(

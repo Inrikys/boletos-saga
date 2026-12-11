@@ -80,7 +80,7 @@ public final class SagaEventoFactory {
     }
 
     public static SagaEvento criarEventoBoletoInvalido(SagaEvento anterior, String codigoErro, String mensagemErro) {
-        return transicaoErro(anterior, EstadoSaga.REJEITADO, SagaStatus.FAIL, OrigemEvento.VALIDACAO_PAGAMENTO, codigoErro, mensagemErro);
+        return transicaoComMensagem(anterior, EstadoSaga.REJEITADO, SagaStatus.FAIL, OrigemEvento.VALIDACAO_PAGAMENTO, codigoErro, mensagemErro);
     }
 
     // --- 3. RESERVA DE SALDO ---
@@ -89,7 +89,24 @@ public final class SagaEventoFactory {
     }
 
     public static SagaEvento criarEventoFalhaReservaSaldo(SagaEvento anterior, String codigoErro, String mensagemErro) {
-        return transicaoErro(anterior, EstadoSaga.REJEITADO, SagaStatus.FAIL, OrigemEvento.SALDO_SERVICE, codigoErro, mensagemErro);
+        return transicaoComMensagem(anterior, EstadoSaga.REJEITADO, SagaStatus.FAIL, OrigemEvento.SALDO_SERVICE, codigoErro, mensagemErro);
+    }
+
+    public static SagaEvento criarEventoSaldoCompensado(SagaEvento anterior) {
+
+        String codigoErro = null;
+        String mensagemErro = null;
+
+        if (!Objects.isNull(anterior.erro())) {
+            codigoErro = anterior.erro().codigoErro();
+            mensagemErro = anterior.erro().mensagem();
+        }
+
+        return transicaoComMensagem(anterior, EstadoSaga.SALDO_COMPENSADO, SagaStatus.COMPENSATED, OrigemEvento.SALDO_SERVICE,  codigoErro, mensagemErro);
+    }
+
+    public static SagaEvento criarEventoFalhaSaldoCompensado(SagaEvento anterior, String codigoErro, String mensagemErro) {
+        return transicaoComMensagem(anterior, EstadoSaga.SALDO_COMPENSADO_FALHOU, SagaStatus.FAIL, OrigemEvento.SALDO_SERVICE, codigoErro, mensagemErro);
     }
 
     // --- 4. LIQUIDAÇÃO BANCÁRIA ---
@@ -98,34 +115,26 @@ public final class SagaEventoFactory {
     }
 
     public static SagaEvento criarEventoFalhaLiquidacao(SagaEvento anterior, String codigoErro, String mensagemErro) {
-        return transicaoErro(anterior, EstadoSaga.LIQUIDACAO_ENVIADA, SagaStatus.FAIL, OrigemEvento.LIQUIDACAO_SERVICE, codigoErro, mensagemErro);
+        return transicaoComMensagem(anterior, EstadoSaga.LIQUIDACAO_FALHOU, SagaStatus.FAIL, OrigemEvento.LIQUIDACAO_SERVICE, codigoErro, mensagemErro);
     }
 
-    // --- 6. ENCERRAMENTO DA SAGA (boleto.pagamento.finalizado) ---
-    public static SagaEvento criarEventoPagamentoConcluido(SagaEvento anterior) {
-        return transicaoSucesso(anterior, EstadoSaga.CONCLUIDO, SagaStatus.SUCCESS, OrigemEvento.ORCHESTRATOR);
-    }
+    // --- 6. ENCERRAMENTO DA SAGA ---
+    public static SagaEvento finalizarSaga(SagaEvento anterior) {
 
-//    public static SagaEvento criarEventoPagamentoCancelado(SagaEvento anterior, boolean houveCompensacao) {
-//        Objects.requireNonNull(anterior, "evento anterior é obrigatório");
-//        SagaStatus statusFinal = houveCompensacao ? SagaStatus.COMPENSATED : SagaStatus.FAIL;
-//
-//        return SagaEvento.builder()
-//                .id(UUID.randomUUID())
-//                .sagaId(anterior.sagaId())
-//                .idempotencyKey(gerarChaveEtapa(anterior.sagaId(), statusFinal))
-//                .estadoSaga(EstadoSaga.REJEITADO)
-//                .status(statusFinal)
-//                .origemEvento(OrigemEvento.ORCHESTRATOR)
-//                .pagamento(anterior.pagamento())
-//                .erro(anterior.erro())
-//                .criadoEm(Instant.now())
-//                .build();
-//    }
+        String codigoErro = null;
+        String mensagemErro = null;
+
+        if (!Objects.isNull(anterior.erro())) {
+            codigoErro = anterior.erro().codigoErro();
+            mensagemErro = anterior.erro().mensagem();
+        }
+
+        return transicaoComMensagem(anterior, EstadoSaga.CONCLUIDO, anterior.status(), OrigemEvento.ORCHESTRATOR, codigoErro, mensagemErro);
+    }
 
     // --- 7. RECONCILIAÇÃO / TIMEOUT (saga.reconciliacao) ---
     public static SagaEvento criarEventoTimeout(SagaEvento ultimoEvento) {
-        return transicaoErro(
+        return transicaoComMensagem(
                 ultimoEvento,
                 EstadoSaga.REJEITADO,
                 SagaStatus.TIMEOUT,
@@ -141,6 +150,7 @@ public final class SagaEventoFactory {
                                                SagaStatus status,
                                                OrigemEvento origem) {
         Objects.requireNonNull(anterior, "evento anterior é obrigatório");
+
         return SagaEvento.builder()
                 .id(UUID.randomUUID())
                 .sagaId(anterior.sagaId())
@@ -153,12 +163,12 @@ public final class SagaEventoFactory {
                 .build();
     }
 
-    private static SagaEvento transicaoErro(SagaEvento anterior,
-                                            EstadoSaga proximoEstado,
-                                            SagaStatus status,
-                                            OrigemEvento origem,
-                                            String codigoErro,
-                                            String mensagemErro) {
+    private static SagaEvento transicaoComMensagem(SagaEvento anterior,
+                                                   EstadoSaga proximoEstado,
+                                                   SagaStatus status,
+                                                   OrigemEvento origem,
+                                                   String codigoErro,
+                                                   String mensagemErro) {
         Objects.requireNonNull(anterior, "evento anterior é obrigatório");
         ErroEventoPayload erroPayload = new ErroEventoPayload(codigoErro, mensagemErro);
 
