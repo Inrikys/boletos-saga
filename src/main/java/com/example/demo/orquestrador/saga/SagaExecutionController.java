@@ -52,7 +52,7 @@ public class SagaExecutionController {
                     evento.sagaId(), evento.origemEvento(), evento.estadoSaga(),
                     transicao.proximoTopicoKafka().getTopic()
             );
-            case COMPENSANDO_SALDO, COMPENSADO -> log.warn(
+            case SALDO_COMPENSADO, COMPENSADO -> log.warn(
                     "### SAGA [{}] COMPENSANDO: origem={}, estado={} -> Próximo tópico: {}",
                     evento.sagaId(), evento.origemEvento(), evento.estadoSaga(),
                     transicao.proximoTopicoKafka().getTopic()

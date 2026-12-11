@@ -37,6 +37,44 @@
           "reservado": true
         }
       }
+    },
+    {
+      "priority": 1,
+      "request": {
+        "method": "POST",
+        "urlPath": "/saldo/compensar",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$[?(@.idContaPagador == 'conta-sem-saldo')]"
+          }
+        ]
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "compensado": false,
+          "motivo": "Saldo insuficiente para compensar (simulação)"
+        }
+      }
+    },
+    {
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPath": "/saldo/compensar"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "compensado": true
+        }
+      }
     }
   ]
 }

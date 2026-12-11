@@ -7,7 +7,7 @@
         "urlPath": "/validacoes",
         "bodyPatterns": [
           {
-            "matchesJsonPath": "$[?(@.codigoNormalizado =~ /.*999$/)]"
+            "matchesJsonPath": "$[?(@.idContaPagador == 'conta-falha-validacao')]"
           }
         ]
       },

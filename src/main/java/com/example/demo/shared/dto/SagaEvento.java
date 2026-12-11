@@ -22,7 +22,6 @@ public record SagaEvento(
         ErroEventoPayload erro,
         Instant criadoEm
 ) {
-
     public static Builder builder() {
         return new Builder();
     }
