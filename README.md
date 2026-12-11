@@ -1,3 +1,15 @@
+## Fluxo da Saga
+
+![CENARIO-FELIZ-1](docs/assets/cenario-feliz.drawio.png)
+
+![CENARIO-FALHA-1](docs/assets/cenario-falha-validacao.drawio.png)
+
+![CENARIO-FALHA-2](docs/assets/cenario-falha-reserva-saldo.drawio.png)
+
+![CENARIO-FALHA-3](docs/assets/cenario-falha-liquidacao.drawio.png)
+
+![CENARIO-FELIZ-3](docs/assets/cenario-timeout-liquidacao-reconciliacao-confirmada.drawio.png)
+
 ##  Requisitos funcionais obrigatórios
 
 <i><b> RF01 </b>. Receber código de barras (44 dígitos) ou linha digitável (47/48 dígitos), normalizando a entrada e rejeitando formatos inválidos.<br></i>
