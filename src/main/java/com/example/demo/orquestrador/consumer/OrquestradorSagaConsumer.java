@@ -52,7 +52,13 @@ public class OrquestradorSagaConsumer {
             return;
         }
 
-        orquestradorSaga.orquestrarSaga(sagaEvento);
+        try {
+            orquestradorSaga.orquestrarSaga(sagaEvento);
+        } catch (Exception e) {
+            log.error("Erro inesperado, sagaId:{}", sagaEvento.sagaId(), e);
+            throw new RuntimeException(e);
+        }
+
         ack.acknowledge();
     }
 
@@ -74,7 +80,13 @@ public class OrquestradorSagaConsumer {
             return;
         }
 
-        orquestradorSaga.orquestrarSaga(sagaEvento);
+        try {
+            orquestradorSaga.orquestrarSaga(sagaEvento);
+        } catch (Exception e) {
+            log.error("Erro inesperado, sagaId:{}", sagaEvento.sagaId(), e);
+            throw new RuntimeException(e);
+        }
+
         ack.acknowledge();
     }
 
@@ -98,7 +110,13 @@ public class OrquestradorSagaConsumer {
 
         SagaEvento sagaFinalizado = SagaEventoFactory.finalizarSaga(sagaEvento);
 
-        orquestradorSaga.orquestrarSaga(sagaFinalizado);
+        try {
+            orquestradorSaga.orquestrarSaga(sagaFinalizado);
+        } catch (Exception e) {
+            log.error("Erro inesperado, sagaId:{}", sagaEvento.sagaId(), e);
+            throw new RuntimeException(e);
+        }
+
         ack.acknowledge();
     }
 

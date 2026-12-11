@@ -168,6 +168,46 @@ Pagamento:
 
 
 
+##  Requisitos não funcionais obrigatórios
+
+<i><b>Idempotência: mesma Idempotency-Key e mesmo payload devem recuperar a mesma operação; chave
+repetida com payload divergente deve ser rejeitada. Proteger também os consumidores contra
+mensagens duplicadas.</b></i>
+
+![SAGA-CHAVE-REPETIDA](docs/assets/chave-repetida.png)<br>
+
+Caso trave o Kafka, e necessita processar pagamentos de onde parou:  
+Essa condição dentro de CriarPatamentoController protege
+![SAGA-CONTINUAR-PAGAMENTO](docs/assets/continuar-pagamento.png)<br>
+
+e essa condição dentro do OrquestradorSaga protege de duplicação de registros de evento saga registrado
+![SAGA-NAO-DUPLICAR-REGISTRO-EVENTO](docs/assets/nao-duplicacao-de-eventos.png)<br>
+
+<i><b>Concorrência</b>: duas solicitações simultâneas com a mesma chave não podem gerar dois pagamentos.
+Explicar o mecanismo adotado (transação, constraint, lock ou equivalente).</i>
+
+R: Foi usado o mecanismo de constraint na tabela tb_pagamentos e também na saga_eventos<br> 
+<i>tb_pagamentos: src/main/resources/db/migration/V1__create_table_tb_pagamentos.sql</i><br>
+<i>saga_eventos: src/main/resources/db/migration/V3__create_table_saga_historico.sql</i>
+
+O postgres garante a consistencia na tabela, coisa que checkar antes de gravar não é capaz de garantir sozinho
+pois pode ter concorrencia de threads no mesmo milisegundo executando a mesma coisa.
+
+<i><b>Mensageria</b>: utilizar Kafka ou RabbitMQ e justificar a escolha; demonstrar processamento assíncrono,
+tratamento de redelivery e confirmação segura de mensagens.</i>
+
+Para esse tipo de padrão arquitetural, o uso de serviços assincronos é a melhor opção, pois são tolerantes a falha, e 
+dependendo do negócio, é a melhor opção quando não é necessário esperar uma resposta imediata.<br><br>
+Tem também a vantagem do envio de mensagens em relação a volumetria, onde fica mais difícil para serviços sincronos,
+pois em serviços sincronos, só é possível receber a informação se houver recurso disponível para recebe-lá <br><br>
+As mensagens ficam armazenadas em offset de partições e lidas quando aplicação estiver saudável.
+
+Evidência de redelivery:
+Breakpoint antes de enviar para o próximo tópico
+![SAGA-RECEBIDO-PROCESSANDO](docs/assets/recebido-processando.png)<br>
+
+Aplicação 
+
 
 ### Debitos técnicos
 
