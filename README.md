@@ -1,5 +1,3 @@
-# Setup
-
 ##  Requisitos funcionais obrigatórios
 
 <i><b> RF01 </b>. Receber código de barras (44 dígitos) ou linha digitável (47/48 dígitos), normalizando a entrada e rejeitando formatos inválidos.<br></i>
@@ -9,7 +7,7 @@ Foi criado uma annotation para checkar se o tamanho está coerente e realizar a 
 
 ![RF01-RF02](docs/assets/RF01-RF02.png)
 
-<b>Evidências:</b> <br>
+### Cenários de teste RF01 e RF02
 Módulo 10 — último dígito do 1º bloco alterado de 7 para 8
 ![MODULO-10](docs/assets/modulo-10.png) <br>
 
@@ -29,30 +27,184 @@ Caracteres não numéricos após normalização (letras no meio do código)
 ![COM-LETRAS](docs/assets/tamanho-invalido-46.png) <br>
 
 Campo em branco
-![CAMPO-EM-BRANCO](docs/assets/campo-em-branco.png) <br>
+![CAMPO-EM-BRANCO](docs/assets/campo-em-branco.png) <br><br>
 
-
+<hr>
 
 <i><b>RF03</b> Expor API para consultar dados simulados do boleto (beneficiário, valor e vencimento), deixando claro o que é extraído do código e o que é retornado por simulação.</i><br><br>
+### Cenários de teste RF03
+Consulta realizada com sucesso
+![CONSULTA-SUCESSO-1](docs/assets/consulta-sucesso-1.png) <br>
+
+Linha digitável - Tam 48 - prefixo 8 módulo 10
+![CONSULTA-SUCESSO-2](docs/assets/consulta-sucesso-2.png) <br>
+
+Linha digitável - Formatada com pontos (teste RF01)
+![CONSULTA-SUCESSO-3](docs/assets/consulta-sucesso-3.png) <br>
+
+Linha digitável - Tam 47
+![CONSULTA-SUCESSO-4](docs/assets/consulta-sucesso-4.png) <br>
+
+Consultar Boleto - Tam 44
+![CONSULTA-SUCESSO-5](docs/assets/consulta-sucesso-5.png) <br><br>
+
+<hr>
+
 <i><b>RF04</b> Expor API de confirmação de pagamento com header Idempotency-Key, retornando identificador de operação para acompanhamento assíncrono. </i><br><br>
 <i><b>RF05</b> Expor API de consulta do estado da operação, com status e motivo de falha quando aplicável.</i>
 
 
 <i><b>RF06</b> Implementar Saga orquestrada com validação, reserva de saldo, envio à liquidação e
 compensação de reserva em falha confirmada.</i><br>
-Cenários de teste:  
-Saga realizado com sucesso  
-
+### Cenários de teste RF06
+### <i>Saga com sucesso:</i>  
 Requisição:
 ![SAGA-SUCESSO-1](docs/assets/saga-sucesso-1.png)
+Headers da requisição com chave de idempotencia
+![SAGA-SUCESSO-1-headers](docs/assets/saga-sucesso-1-headers.png)<br>
 
 Confirmação do status do pagamento:
-![SAGA-SUCESSO-2](docs/assets/saga-sucesso-2.png)
+![SAGA-SUCESSO-2](docs/assets/saga-sucesso-2.png)<br>
 
 Event Sourcing
-![SAGA-SUCESSO-3](docs/assets/saga-sucesso-3.png)
+![SAGA-SUCESSO-3](docs/assets/saga-sucesso-3.png)<br>
 
 Pagamento
-![SAGA-SUCESSO-4](docs/assets/saga-sucesso-4.png)
+![SAGA-SUCESSO-4](docs/assets/saga-sucesso-4.png)<br><br>
 
-Saga com falha na confirmação de 
+
+### Saga com falha:
+### <i>Saga com falha na validação de pagamento</i><br>
+Requisição pagamento:
+![SAGA-FALHA-VALIDACAO-1](docs/assets/saga-falha-validacao-1.png)<br>
+
+Requisição buscar status:
+![SAGA-FALHA-VALIDACAO-2](docs/assets/saga-falha-validacao-2.png)<br>
+
+Event sourcing:
+![SAGA-FALHA-VALIDACAO-3](docs/assets/saga-falha-validacao-3.png)<br>
+
+Pagamento:
+![SAGA-FALHA-VALIDACAO-4](docs/assets/saga-falha-validacao-4.png)<br>
+
+### <i>Saga com falha na validação de reserva de saldo</i>
+Requisição pagamento:
+![SAGA-FALHA-RESERVA-SALDO-1](docs/assets/saga-falha-reserva-saldo-1.png)<br>
+
+Requisição buscar status:
+![SAGA-FALHA-RESERVA-SALDO-2](docs/assets/saga-falha-reserva-saldo-2.png)<br>
+
+Event sourcing:
+![SAGA-FALHA-RESERVA-SALDO-3](docs/assets/saga-falha-reserva-saldo-3.png)<br>
+
+Pagamento:
+![SAGA-FALHA-RESERVA-SALDO-4](docs/assets/saga-falha-reserva-saldo-4.png)<br>
+
+### <i>Saga com falha na validação de liquidacao</i>
+Requisição pagamento:
+![SAGA-FALHA-LIQUIDACAO-1](docs/assets/saga-falha-liquidacao-1.png)<br>
+
+Requisição buscar status:
+![SAGA-FALHA-LIQUIDACAO-2](docs/assets/saga-falha-liquidacao-2.png)<br>
+
+Event sourcing:
+![SAGA-FALHA-LIQUIDACAO-3](docs/assets/saga-falha-liquidacao-3.png)<br>
+
+Pagamento:
+![SAGA-FALHA-LIQUIDACAO-4](docs/assets/saga-falha-liquidacao-4.png)<br>
+
+### Debitos técnicos
+
+## Setup
+### 1. Requisitos de Linguagem e Ferramentas
+
+Para compilar e executar o projeto, certifique-se de ter as seguintes ferramentas instaladas em seu ambiente:
+
+* **Java (JDK):** Versão **21** (LTS)
+* **Gerenciador de Dependências / Build:** **Apache Maven 3.9+** (ou utilize o wrapper `./mvnw` incluído no repositório)
+* **Docker & Docker Compose:** Versão recente com suporte à sintaxe `compose` v2+
+
+### Principais Tecnologias da Aplicação
+* **Framework:** Spring Boot `3.4.5`
+* **Persistência & Migrações:** Spring Data JPA, PostgreSQL Driver e Flyway
+* **Mensageria:** Spring for Apache Kafka
+* **Documentação da API:** SpringDoc OpenAPI / Swagger UI (`2.8.6`)
+
+---
+
+### 2. Infraestrutura Docker
+
+O arquivo `docker-compose.yml` provisiona toda a infraestrutura de apoio necessária para a execução da Saga:
+
+| Serviço / Container | Imagem | Porta Local | Descrição |
+| :--- | :--- | :--- | :--- |
+| **`orquestrador-db`** | `postgres:16-alpine` | `5433` | Banco de dados PostgreSQL para persistência de estado e controle do Flyway. |
+| **`kafka`** | `apache/kafka:latest` | `9092` | Broker Apache Kafka configurado em modo KRaft (sem Zookeeper). |
+| **`redpanda-console`** | `docker.redpanda.com/vectorized/console:latest` | `8081` | Interface web para monitoramento de tópicos, mensagens e consumer groups do Kafka. |
+| **`wiremock`** | `wiremock/wiremock:3.9.1` | `8089` | Servidor de mock HTTP para simular integrações externas (mapeamentos em `./wiremock/mappings`). |
+
+> **Atenção à configuração do Banco de Dados:**
+> No `docker-compose.yml`, a variável `POSTGRES_DB` está definida como `orquestrador-db`, mas o `application.properties` aponta por padrão para o banco `postgres` (`jdbc:postgresql://localhost:5433/postgres`). Como o usuário `postgres` possui acesso ao banco padrão `postgres` criado automaticamente pela imagem oficial, a aplicação conectará normalmente.
+
+---
+
+### 3. Comandos do Docker
+
+Execute os comandos abaixo na raiz do projeto (onde está localizado o `docker-compose.yml`):
+
+### Subir a infraestrutura em segundo plano (detached mode)
+```bash
+docker compose up -d
+```
+
+### Verificar o status e logs dos containers
+```bash
+# Listar containers em execução
+docker compose ps
+
+# Acompanhar logs de todos os serviços
+docker compose logs -f
+
+# Acompanhar logs de um serviço específico (ex: kafka ou wiremock)
+docker compose logs -f kafka
+```
+
+### Parar os containers
+```bash
+# Para os containers mantendo os volumes (dados do Postgres)
+docker compose stop
+
+# Para e remove os containers e a rede
+docker compose down
+
+# Para, remove os containers E apaga os volumes (reset completo do banco de dados)
+docker compose down -v
+```
+
+---
+
+### 4. Como Executar a Aplicação
+
+### Passo 1: Iniciar a infraestrutura
+Suba os containers do Docker e aguarde alguns segundos até que o PostgreSQL e o Kafka estejam prontos para receber conexões:
+```bash
+docker compose up -d
+```
+
+### Passo 2: Compilar e rodar o projeto Spring Boot
+Você pode iniciar a aplicação utilizando o Maven Wrapper (recomendado) ou sua instalação local do Maven:
+
+**No Linux / macOS:**
+```bash
+./mvnw spring-boot:run
+```
+
+**No Windows (PowerShell / CMD):**
+```cmd
+mvnw.cmd spring-boot:run
+```
+
+*(Opcional)* Para apenas compilar e rodar os testes unitários/integração antes de subir:
+```bash
+./mvnw clean test
+```
