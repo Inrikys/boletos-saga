@@ -241,7 +241,13 @@ cenário de falha/timeout.</i>
 de dados sensíveis.</i>
 
 ### Debitos técnicos
-
+- Retry + Backoff em APIs externas
+- Circuit Breaker nas APIs
+- Incluir métricas com estado
+- Testar com ferramentas coerentes para Kafka (Testcontainers, Embbeded Kafka)
+- Criar testes unitários
+- Criar testes de performance e concorrencia
+- Ver trechos de código em comum e evitar duplicidade (DRY)
 
 ## Setup
 ### 1. Requisitos de Linguagem e Ferramentas
