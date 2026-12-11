@@ -9,7 +9,7 @@ meta:
 collection:
   - name: Consultar Boleto
     meta:
-      id: fld_24a84b301e624a43988ae1db6e946398
+      id: fld_71fb1384466947bfa6f5cf956e6adf76
       created: 1796697844659
       modified: 1796697867000
       sortKey: -1796697844659
@@ -17,7 +17,7 @@ collection:
     children:
       - name: Cenários de erro
         meta:
-          id: fld_4f363b85c7d647f394f440aa2b783899
+          id: fld_0d94aeb8bca44a6e86673ea2b3be43aa
           created: 1796697875890
           modified: 1796697875890
           sortKey: -1796697875890
@@ -26,9 +26,9 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Módulo 10 — último dígito do 1º bloco alterado de 7 para 8
             meta:
-              id: req_c903566dfdc542f2885120eb4da57d89
+              id: req_7a8d7d7289764e3abc922c7e56caf55b
               created: 1796697892327
-              modified: 1796698914240
+              modified: 1796981202882
               isPrivate: false
               description: ""
               sortKey: -1796697894776
@@ -57,9 +57,9 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Módulo 11 — 33º dígito alterado de 5 para 6
             meta:
-              id: req_e687ccd4c2c54d598ae9bcc02dba3477
+              id: req_4fdc4401a8fc4c9ab79ae0dd228343bb
               created: 1796697944862
-              modified: 1796698930096
+              modified: 1796981630342
               isPrivate: false
               description: ""
               sortKey: -1796697881915
@@ -88,9 +88,9 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: 44 dígitos inválido (5º dígito alterado de 5 para 9)
             meta:
-              id: req_e405b42ba85c46ffb4860d51e1eba0a1
+              id: req_15cbba442ec5406593dc447f6d2f55ef
               created: 1796697977075
-              modified: 1796698955806
+              modified: 1796981632820
               isPrivate: false
               description: ""
               sortKey: -1796697875484.5
@@ -120,9 +120,9 @@ collection:
             name: boleto de arrecadação (48 dígitos — último DV do 1º bloco alterado de 8
               para 9)
             meta:
-              id: req_620d87f5e66f4c24a875560a3dea3a15
+              id: req_9a63a8002189423da23633c38f2048af
               created: 1796698980882
-              modified: 1796698985695
+              modified: 1796989710251
               isPrivate: false
               description: ""
               sortKey: -1782743003943.25
@@ -151,7 +151,7 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Tamanho inválido (46 dígitos — fora de 44, 47 ou 48)
             meta:
-              id: req_e8e65eb8a7fb43a49c07cb462e88b5ef
+              id: req_f5e622ddae644374bdb647243c7a052d
               created: 1796699001100
               modified: 1796699007137
               isPrivate: false
@@ -182,7 +182,7 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Caracteres não numéricos após normalização (letras no meio do código)
             meta:
-              id: req_371b1a1985d343a88ccc0a39bd0fdc0f
+              id: req_e14ee9565975439986e4850555229c61
               created: 1796699021038
               modified: 1796699024258
               isPrivate: false
@@ -213,7 +213,7 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: "Campo em branco / vazio:"
             meta:
-              id: req_b8942704c39944d2b7268cd967963703
+              id: req_76d95883696a4d4aaa8c48ef428c329e
               created: 1796699043324
               modified: 1796699050359
               isPrivate: false
@@ -243,7 +243,7 @@ collection:
               rebuildPath: true
       - name: Cenários de sucesso
         meta:
-          id: fld_6c074a1dfb684a45a4c0634abd2b8b95
+          id: fld_e73a813d56fc461ea1c6d9965f8df702
           created: 1796698865994
           modified: 1796698865994
           sortKey: -1796698865994
@@ -252,7 +252,7 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Consultar Boleto - Tam 44
             meta:
-              id: req_9bd5cbd8ef5b4573be7b6cc90ba4d73e
+              id: req_c88c68e30244439d9926aba81fcca40d
               created: 1796694098324
               modified: 1796698868627
               isPrivate: false
@@ -283,7 +283,7 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Linha digitável - Tam 47
             meta:
-              id: req_d4aa21a9427f42e581aabd2eb4dbf274
+              id: req_75b2f0fab55e4fe2aa3e49d50f1700a3
               created: 1796698099828
               modified: 1796698870083
               isPrivate: false
@@ -314,9 +314,9 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Linha digitável - Formatada com pontos (teste RF01)
             meta:
-              id: req_cc025e44d319441ca42e596c108afdf2
+              id: req_5e2897c71e724ebb8d53a54a2d4cf2d7
               created: 1796698316724
-              modified: 1796698871677
+              modified: 1796991935265
               isPrivate: false
               description: ""
               sortKey: -1796698868775
@@ -345,7 +345,7 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: Linha digitável - Tam 48 - prefixo 8 módulo 10
             meta:
-              id: req_6bf1253747e94f7cb38e9d97a10cbc94
+              id: req_346e0bf9acc143b28ebc548e6439f452
               created: 1796698385431
               modified: 1796698873265
               isPrivate: false
@@ -376,7 +376,7 @@ collection:
           - url: localhost:8080/boletos/consulta
             name: "Arrecadação correspondente (44 dígitos — extraído da linha de 48 acima):"
             meta:
-              id: req_912bd4c475404331b72fd277f55a42b3
+              id: req_0dcc9dbcecb749a5a2a90c0db4245b9c
               created: 1796698470151
               modified: 1796698874845
               isPrivate: false
@@ -406,21 +406,22 @@ collection:
               rebuildPath: true
   - name: Pagamentos (Saga)
     meta:
-      id: fld_pagamentos_saga_001
+      id: fld_ae7bab36d5704695a6f823daad197d72
       created: 1796700000000
       modified: 1796700000000
       sortKey: -1796700000000
-      description: "Endpoints de pagamento e cenários de falha/idempotência da Saga"
+      description: Endpoints de pagamento e cenários de falha/idempotência da Saga
     children:
       - url: localhost:8080/pagamentos
-        name: Criar pagamento (Sucesso)
+        name: 1. Criar pagamento (Sucesso)
         meta:
-          id: req_pag_sucesso_001
+          id: req_b0a20543611d4b28958acb0e24a0a056
           created: 1796700001000
-          modified: 1796700001000
+          modified: 1796942133463
           isPrivate: false
-          description: "Inicia pagamento de boleto válido de forma assíncrona (retorna 202 Accepted com Location /{sagaId})"
-          sortKey: -1796700001000
+          description: Inicia pagamento de boleto válido de forma assíncrona (retorna 202
+            Accepted com Location /{sagaId})
+          sortKey: -1796820616025.5
         method: POST
         body:
           mimeType: application/json
@@ -433,7 +434,7 @@ collection:
           - name: Content-Type
             value: application/json
           - name: Idempotency-Key
-            value: "idem-key-sucesso-001"
+            value: idem-key-sucesso-001
           - name: User-Agent
             value: insomnia/12.3.0
             description: ""
@@ -446,14 +447,15 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: localhost:8080/pagamentos/{{ _.sagaId }}
+      - url: localhost:8080/pagamentos/6a11e119-96ca-4829-aa36-bb7213d16039
         name: Consultar status da Saga (GET /pagamentos/{sagaId})
         meta:
-          id: req_pag_status_001
+          id: req_b5ce7ec7037e40db9bda2d662cbe5da4
           created: 1796700002000
-          modified: 1796700002000
+          modified: 1797002244017
           isPrivate: false
-          description: "Consulta o último evento salvo na tabela saga_eventos (retorna status, etapa, motivo)"
+          description: Consulta o último evento salvo na tabela saga_eventos (retorna
+            status, etapa, motivo)
           sortKey: -1796700002000
         method: GET
         headers:
@@ -470,47 +472,14 @@ collection:
             store: true
           rebuildPath: true
       - url: localhost:8080/pagamentos
-        name: Cenário A — Falha confirmada de liquidação (Compensação)
+        name: 5. Timeout / resposta perdida na liquidação (Reconciliação sucesso)
         meta:
-          id: req_pag_cenario_a_001
-          created: 1796700003000
-          modified: 1796700003000
-          isPrivate: false
-          description: "Simula reserva de saldo bem-sucedida e falha confirmada na liquidação para disparar compensação única"
-          sortKey: -1796700003000
-        method: POST
-        body:
-          mimeType: application/json
-          text: |-
-            {
-              "idContaPagador": "conta-falha-liquidacao",
-              "codigo": "34195265300001000007206933477120545331666280"
-            }
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: Idempotency-Key
-            value: "idem-key-cenario-a-001"
-          - name: User-Agent
-            value: insomnia/12.3.0
-            description: ""
-            disabled: false
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: localhost:8080/pagamentos
-        name: Cenário B — Timeout / resposta perdida na liquidação (Reconciliação)
-        meta:
-          id: req_pag_cenario_b_001
+          id: req_8e144418d7ab4a0a9f9a8bc30850a9c7
           created: 1796700004000
-          modified: 1796700004000
+          modified: 1796999203770
           isPrivate: false
-          description: "Simula timeout/resposta perdida na liquidação; deve registrar AGUARDANDO_RECONCILIACAO sem compensar prematuramente"
+          description: Simula timeout/resposta perdida na liquidação; deve registrar
+            AGUARDANDO_RECONCILIACAO sem compensar prematuramente
           sortKey: -1796700004000
         method: POST
         body:
@@ -524,7 +493,7 @@ collection:
           - name: Content-Type
             value: application/json
           - name: Idempotency-Key
-            value: "idem-key-cenario-b-001"
+            value: idem-key-cenario-b-002
           - name: User-Agent
             value: insomnia/12.3.0
             description: ""
@@ -538,27 +507,27 @@ collection:
             store: true
           rebuildPath: true
       - url: localhost:8080/pagamentos
-        name: Cenário C — Reenvio com mesma Idempotency-Key e mesmo payload
+        name: 2. Pagamento com falha de validação
         meta:
-          id: req_pag_cenario_c_001
-          created: 1796700005000
-          modified: 1796700005000
+          id: req_460a32901d524b4199bd77054bd65151
+          created: 1796941687617
+          modified: 1796946982286
           isPrivate: false
-          description: "Reenvia a mesma Idempotency-Key e mesmo payload; deve recuperar a mesma operação sem duplicar efeitos"
-          sortKey: -1796700005000
+          description: Boleto que termina em 999 gera erro de validação (1º step).
+          sortKey: -1796820616000.5
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-              "idContaPagador": "conta-12345",
+              "idContaPagador": "conta-falha-validacao",
               "codigo": "34195265300001000007206933477120545331666280"
             }
         headers:
           - name: Content-Type
             value: application/json
           - name: Idempotency-Key
-            value: "idem-key-sucesso-001"
+            value: idem-key-falha-001
           - name: User-Agent
             value: insomnia/12.3.0
             description: ""
@@ -572,27 +541,132 @@ collection:
             store: true
           rebuildPath: true
       - url: localhost:8080/pagamentos
-        name: Cenário D — Mesma Idempotency-Key com payload divergente (Rejeição)
+        name: 3. Pagamento com falha de reserva de saldo
         meta:
-          id: req_pag_cenario_d_001
-          created: 1796700006000
-          modified: 1796700006000
+          id: req_c08fa31ec29c49b1a4a31d970c243fdd
+          created: 1796942376548
+          modified: 1796996092381
           isPrivate: false
-          description: "Envia a mesma Idempotency-Key com payload diferente; deve ser rejeitado (409 Conflict). Para testar concorrência, dispare o request de Sucesso em paralelo."
-          sortKey: -1796700006000
+          description: Boleto que termina em 999 gera erro de validação (1º step).
+          sortKey: -1796820615988
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-              "idContaPagador": "conta-99999",
+              "idContaPagador": "conta-sem-saldo",
               "codigo": "34195265300001000007206933477120545331666280"
             }
         headers:
           - name: Content-Type
             value: application/json
           - name: Idempotency-Key
-            value: "idem-key-sucesso-001"
+            value: idem-key-falha-002
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos
+        name: 4. Pagamento com falha de liquidacao
+        meta:
+          id: req_56cb95a942ac4899bbebc825ee9b1823
+          created: 1796946974992
+          modified: 1796996112356
+          isPrivate: false
+          description: Boleto que termina em 999 gera erro de validação (1º step).
+          sortKey: -1796820615981.75
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-falha-liquidacao",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: idem-key-falha-03
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos
+        name: 6. Timeout / resposta perdida na liquidação (Reconciliação processando)
+        meta:
+          id: req_4fa82194877946e9bedf466eb61515b2
+          created: 1796999181231
+          modified: 1796999712855
+          isPrivate: false
+          description: Simula timeout/resposta perdida na liquidação; deve registrar
+            AGUARDANDO_RECONCILIACAO sem compensar prematuramente
+          sortKey: -1796700003500
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-timeout-liquidacao",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: idem-key-cenario-b-004
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/pagamentos
+        name: 7. Timeout / resposta perdida na liquidação (Reconciliação falha
+          confirmada)
+        meta:
+          id: req_306a13f987914a1487386a431959662d
+          created: 1797000783868
+          modified: 1797001583812
+          isPrivate: false
+          description: Simula timeout/resposta perdida na liquidação; deve registrar
+            AGUARDANDO_RECONCILIACAO sem compensar prematuramente
+          sortKey: -1796700003250
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idContaPagador": "conta-timeout-liquidacao",
+              "codigo": "34195265300001000007206933477120545331666280"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Idempotency-Key
+            value: idem-key-cenario-b-006
           - name: User-Agent
             value: insomnia/12.3.0
             description: ""
