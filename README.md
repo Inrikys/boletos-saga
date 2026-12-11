@@ -8,7 +8,9 @@
 
 ![CENARIO-FALHA-3](docs/assets/cenario-falha-liquidacao.drawio.png)
 
-![CENARIO-FELIZ-3](docs/assets/cenario-timeout-liquidacao-reconciliacao-confirmada.drawio.png)
+![CENARIO-FELIZ-2](docs/assets/cenario-timeout-liquidacao-reconciliacao-confirmada.drawio.png)
+
+![MATRIZ-SAGA](docs/assets/matriz-fluxo-saga.drawio.png)
 
 ##  Requisitos funcionais obrigatórios
 

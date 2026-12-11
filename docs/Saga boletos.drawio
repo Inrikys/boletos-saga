@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Página-1" id="wXocQv_GIEOJWnLaxNeK">
-    <mxGraphModel dx="2241" dy="1920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="3773" dy="2734" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -551,6 +551,312 @@
         </mxCell>
         <mxCell id="sxcAPW-YzekIHNQTzBI1-192" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="LIQUIDACAO_SERVICE" vertex="1">
           <mxGeometry height="60" width="175" x="1138.13" y="3428" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-200" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#334155;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;MATRIZ DO FLUXO DO SAGA (Desatualizado)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="65" width="1660" x="2410" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-201" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;#&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="50" x="2410" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-202" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;OrigemEvento (Entrada)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="220" x="2460" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-203" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;EstadoSaga (Entrada)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="240" x="2680" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-204" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;SagaStatus&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="140" x="2920" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-205" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;Enum Topics (Saída)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="230" x="3060" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-206" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;Tópico Kafka Destino&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="250" x="3290" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-207" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;Consumer / Ação Executada&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="530" x="3540" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-208" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;01&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-209" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;BOLETO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-210" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#059669;fontSize=11;" value="&lt;b&gt;RECEBIDO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-211" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;PROCESSING&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-212" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;PAGAMENTO_VALIDAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-213" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;pagamento.validar&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-214" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="ValidacaoConsumer → POST /validacoes" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-215" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;02&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-216" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;BOLETO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-217" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#E11D48;fontSize=11;" value="&lt;b&gt;REJEITADO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-218" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;FAIL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-219" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;FINALIZAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-220" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.orchestrator.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-221" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="OrquestradorSagaConsumer.finalizarOrquestrador → CONCLUIDO" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-222" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;03&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-223" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;VALIDACAO_PAGAMENTO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-224" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#059669;fontSize=11;" value="&lt;b&gt;VALIDADO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-225" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;PROCESSING&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-226" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;SALDO_RESERVAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-227" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;saldo.reservar&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-228" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="ReservarSaldoConsumer → POST /saldo/reservar" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-229" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;04&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-230" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;VALIDACAO_PAGAMENTO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-231" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#E11D48;fontSize=11;" value="&lt;b&gt;REJEITADO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-232" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;FAIL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-233" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;FINALIZAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-234" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.orchestrator.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-235" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="OrquestradorSagaConsumer.finalizarOrquestrador → CONCLUIDO (sem estorno)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-236" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;05&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-237" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;SALDO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-238" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#059669;fontSize=11;" value="&lt;b&gt;SALDO_RESERVADO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-239" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;PROCESSING&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-240" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;LIQUIDACAO_EXECUTAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-241" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;liquidacao.executar&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-242" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="LiquidacaoConsumer → POST /liquidacoes" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-243" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;06&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-244" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;SALDO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-245" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#E11D48;fontSize=11;" value="&lt;b&gt;REJEITADO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-246" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;FAIL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-247" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;FINALIZAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-248" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.orchestrator.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-249" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="OrquestradorSagaConsumer.finalizarOrquestrador → CONCLUIDO (sem estorno)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-250" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;07&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-251" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;SALDO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-252" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#D97706;fontSize=11;" value="&lt;b&gt;SALDO_COMPENSADO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-253" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;COMPENSATED&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-254" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;FINALIZAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-255" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.orchestrator.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-256" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="OrquestradorSagaConsumer.finalizarOrquestrador → CONCLUIDO (estornado)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-257" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;08&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-258" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;SALDO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-259" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#E11D48;fontSize=11;" value="&lt;b&gt;SALDO_COMPENSADO_FALHOU&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-260" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;FAIL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-261" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;FINALIZAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-262" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.orchestrator.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-263" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="OrquestradorSagaConsumer.finalizarOrquestrador → CONCLUIDO (falha crítica)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-264" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;09&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-265" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;LIQUIDACAO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-266" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#059669;fontSize=11;" value="&lt;b&gt;LIQUIDACAO_ENVIADA&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-267" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;SUCCESS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-268" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;FINALIZAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-269" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.orchestrator.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-270" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="OrquestradorSagaConsumer.finalizarOrquestrador → CONCLUIDO (pago)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-271" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;10&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-272" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;LIQUIDACAO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-273" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#E11D48;fontSize=11;" value="&lt;b&gt;LIQUIDACAO_FALHOU&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-274" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;FAIL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-275" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;SALDO_COMPENSAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-276" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;saldo.compensar&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-277" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="CompensarSaldoConsumer → POST /saldo/compensar (estorno obrigatório)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-278" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;11&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-279" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;LIQUIDACAO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-280" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#D97706;fontSize=11;" value="&lt;b&gt;LIQUIDACAO_INDETERMINADA&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-281" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;TIMEOUT&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-282" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;FINALIZAR&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-283" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.orchestrator.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-284" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="OrquestradorSagaConsumer.finalizarOrquestrador → CONCLUIDO (timeout)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-285" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;12&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-286" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;LIQUIDACAO_SERVICE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-287" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#D97706;fontSize=11;" value="&lt;b&gt;AGUARDANDO_RECONCILIACAO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-288" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;TIMEOUT&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-289" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;RECONCILIACAO_PENDENTE&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-290" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;saga.reconciliacao&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-291" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="ReconciliacaoConsumer → GET /liquidacoes/{sagaId}" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-292" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;" value="&lt;b&gt;13&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="50" x="2410" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-293" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;ORCHESTRATOR&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="220" x="2460" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-294" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#CBD5E1;fontColor=#4F46E5;fontSize=11;" value="&lt;b&gt;CONCLUIDO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="2680" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-295" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;" value="&lt;b&gt;(Preservado)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="140" x="2920" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-296" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;" value="&lt;code&gt;CONCLUIR_SAGA&lt;/code&gt;" vertex="1">
+          <mxGeometry height="48" width="230" x="3060" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-297" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#CBD5E1;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;boleto.pagamento.finalizado&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="250" x="3290" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-298" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#CBD5E1;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" value="PagamentoConsumer → Atualiza tb_pagamentos (FINALIZADO ou FALHOU)" vertex="1">
+          <mxGeometry height="48" width="530" x="3540" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-299" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontColor=#064E3B;verticalAlign=top;" value="&lt;b&gt;1. Caminho Feliz (Happy Path)&lt;/b&gt;&lt;br/&gt;&lt;hr/&gt;&lt;div style=&#39;text-align:left;padding:6px 10px;font-size:11px&#39;&gt;Regra 01 → Regra 03 → Regra 05 → Regra 09 → Regra 13&lt;br/&gt;• &lt;b&gt;Tópicos:&lt;/b&gt; &lt;code&gt;iniciado&lt;/code&gt; → &lt;code&gt;validar&lt;/code&gt; → &lt;code&gt;reservar&lt;/code&gt; → &lt;code&gt;executar&lt;/code&gt; → &lt;code&gt;orchestrator.finalizado&lt;/code&gt; → &lt;code&gt;pagamento.finalizado&lt;/code&gt;&lt;br/&gt;• &lt;b&gt;Resultado:&lt;/b&gt; &lt;code&gt;SagaStatus.SUCCESS&lt;/code&gt; &amp; &lt;code&gt;tb_pagamentos = FINALIZADO&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="530" x="2410" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-300" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#E11D48;strokeWidth=1.5;fontColor=#881337;verticalAlign=top;" value="&lt;b&gt;2. Falha &amp; Compensação (Rollback)&lt;/b&gt;&lt;br/&gt;&lt;hr/&gt;&lt;div style=&#39;text-align:left;padding:6px 10px;font-size:11px&#39;&gt;• &lt;b&gt;Pré-Reserva (Regras 02, 04, 06):&lt;/b&gt; Vai direto para &lt;code&gt;FINALIZAR&lt;/code&gt; (Regra 13 → &lt;code&gt;FALHOU&lt;/code&gt;).&lt;br/&gt;• &lt;b&gt;Pós-Reserva (Regra 10 → 07/08 → 13):&lt;/b&gt; &lt;code&gt;LIQUIDACAO_FALHOU&lt;/code&gt; aciona &lt;code&gt;saldo.compensar&lt;/code&gt; → &lt;code&gt;SALDO_COMPENSADO&lt;/code&gt; (ou &lt;code&gt;_FALHOU&lt;/code&gt;) → &lt;code&gt;FINALIZAR&lt;/code&gt; → &lt;code&gt;FALHOU&lt;/code&gt;.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="530" x="2975" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="sxcAPW-YzekIHNQTzBI1-301" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;verticalAlign=top;" value="&lt;b&gt;3. Timeout &amp; Reconciliação Assíncrona&lt;/b&gt;&lt;br/&gt;&lt;hr/&gt;&lt;div style=&#39;text-align:left;padding:6px 10px;font-size:11px&#39;&gt;• &lt;b&gt;Regra 12:&lt;/b&gt; &lt;code&gt;AGUARDANDO_RECONCILIACAO&lt;/code&gt; → &lt;code&gt;saga.reconciliacao&lt;/code&gt; consulta &lt;code&gt;GET /liquidacoes/{sagaId}&lt;/code&gt;.&lt;br/&gt;• Se &lt;code&gt;LIQUIDADO&lt;/code&gt; → segue Regra 09 (Sucesso). Se não → segue Regra 10 (Compensa Saldo).&lt;br/&gt;• &lt;b&gt;Regra 11:&lt;/b&gt; &lt;code&gt;LIQUIDACAO_INDETERMINADA&lt;/code&gt; → encerra com &lt;code&gt;TIMEOUT&lt;/code&gt;.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="530" x="3540" y="780" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
