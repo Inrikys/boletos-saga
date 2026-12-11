@@ -308,7 +308,7 @@ docker compose down -v
 
 ```bash
 # Caso atualize o WireMock
-
+docker compose restart wiremock
 ```
 
 ---
