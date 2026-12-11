@@ -14,7 +14,6 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Optional;
 import java.util.UUID;
 
 @Component
@@ -42,7 +41,7 @@ public class PagamentoProducer implements SagaPagamentoPort {
         String key = sagaId.toString();
 
         try {
-            log.info("Enviando evento para o topico {}, com pagamento {}", startSagaTopic, pagamento);
+            log.info("Enviando evento para o topico:{}, com sagaId:{}", startSagaTopic, sagaId);
             kafkaTemplate.send(startSagaTopic, key, sagaEvento);
             return sagaId;
         } catch (Exception ex) {

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -16,7 +17,7 @@ import java.util.UUID;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-class PagamentosSagaTest {
+class PagamentoSagaTest {
 
     private static final String ENDPOINT_PAGAMENTOS = "/pagamentos";
     private static final String ENDPOINT_STATUS_SAGA = "/pagamentos/{sagaId}";
@@ -58,7 +59,7 @@ class PagamentosSagaTest {
 
     @Test
     @DisplayName("Consultar status da Saga (GET /pagamentos/{sagaId})")
-    void deveConsultarStatusDaSagaCriada() {
+    void deveConsultarStatusDaSagaCriada() throws InterruptedException {
         Response createResponse = PagamentoBuilder.criarPagamentoSucesso()
                 .when()
                 .post(ENDPOINT_PAGAMENTOS)
@@ -69,6 +70,7 @@ class PagamentosSagaTest {
 
         UUID sagaId = extrairSagaIdDoLocation(createResponse);
 
+        Thread.sleep(1000);
         PagamentoBuilder.consultarStatusDaSaga(sagaId)
                 .when()
                 .get(ENDPOINT_STATUS_SAGA)
@@ -81,7 +83,7 @@ class PagamentosSagaTest {
 
     @Test
     @DisplayName("2. Pagamento com falha de validação")
-    void deveRejeitarPagamentoQuandoValidacaoFalhar() {
+    void deveRejeitarPagamentoQuandoValidacaoFalhar() throws InterruptedException {
         Response createResponse = PagamentoBuilder.pagamentoComFalhaDeValidacao()
                 .when()
                 .post(ENDPOINT_PAGAMENTOS)
@@ -102,7 +104,7 @@ class PagamentosSagaTest {
 
     @Test
     @DisplayName("3. Pagamento com falha de reserva de saldo")
-    void deveRejeitarPagamentoQuandoReservaDeSaldoFalhar() {
+    void deveRejeitarPagamentoQuandoReservaDeSaldoFalhar() throws InterruptedException {
         Response createResponse = PagamentoBuilder.pagamentoComFalhaDeReservaDeSaldo()
                 .when()
                 .post(ENDPOINT_PAGAMENTOS)
@@ -123,7 +125,7 @@ class PagamentosSagaTest {
 
     @Test
     @DisplayName("4. Pagamento com falha de liquidacao")
-    void deveCompensarSaldoQuandoLiquidacaoFalhar() {
+    void deveCompensarSaldoQuandoLiquidacaoFalhar() throws InterruptedException {
         Response createResponse = PagamentoBuilder.pagamentoComFalhaDeLiquidacao()
                 .when()
                 .post(ENDPOINT_PAGAMENTOS)
@@ -144,7 +146,7 @@ class PagamentosSagaTest {
 
     @Test
     @DisplayName("5. Timeout / resposta perdida na liquidação (Reconciliação sucesso)")
-    void deveReconciliarComSucessoAposTimeoutNaLiquidacao() {
+    void deveReconciliarComSucessoAposTimeoutNaLiquidacao() throws InterruptedException {
         Response createResponse = PagamentoBuilder.timeoutRespostaPerdidaNaLiquidacaoReconciliacaoSucesso()
                 .when()
                 .post(ENDPOINT_PAGAMENTOS)
@@ -172,9 +174,11 @@ class PagamentosSagaTest {
         return UUID.fromString(id);
     }
 
-    private Response aguardarStatusFinal(UUID sagaId, Set<String> statusEsperados, Duration timeout) {
+    private Response aguardarStatusFinal(UUID sagaId, Set<String> statusEsperados, Duration timeout) throws InterruptedException {
         Instant limite = Instant.now().plus(timeout);
         Response ultimaResposta = null;
+
+        Thread.sleep(1000);
 
         while (Instant.now().isBefore(limite)) {
             ultimaResposta = PagamentoBuilder.consultarStatusDaSaga(sagaId)

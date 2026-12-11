@@ -18,11 +18,19 @@ public class SagaExecutionController {
 
     public TransicaoSaga resolverTransicao(SagaEvento evento) {
         if (evento == null || evento.origemEvento() == null || evento.estadoSaga() == null) {
+            log.error("Evento, OrigemEvento e EstadoSaga são obrigatórios para a orquestração, sagaId:{}", evento.sagaId());
+
             throw new IllegalArgumentException("Evento, OrigemEvento e EstadoSaga são obrigatórios para a orquestração.");
         }
 
         TransicaoSaga transicao = buscarTransicaoPorOrigemEEstado(evento);
-        registrarEstadoAtualSaga(evento, transicao);
+
+        log.info(
+                "### SAGA [{}] AVANÇANDO DE: origem={}, estado={}  PARA: Próximo tópico: {}",
+                evento.sagaId(), evento.origemEvento(), evento.estadoSaga(),
+                transicao.proximoTopicoKafka().getTopic()
+        );
+
         return transicao;
     }
 
@@ -43,25 +51,5 @@ public class SagaExecutionController {
     private boolean corresponde(SagaEvento evento, TransicaoSaga regra) {
         return evento.origemEvento() == regra.origem()
                 && evento.estadoSaga() == regra.estado();
-    }
-
-    private void registrarEstadoAtualSaga(SagaEvento evento, TransicaoSaga transicao) {
-        switch (evento.estadoSaga()) {
-            case RECEBIDO, VALIDADO, LIQUIDACAO_ENVIADA, CONCLUIDO -> log.info(
-                    "### SAGA [{}] AVANÇANDO: origem={}, estado={} -> Próximo tópico: {}",
-                    evento.sagaId(), evento.origemEvento(), evento.estadoSaga(),
-                    transicao.proximoTopicoKafka().getTopic()
-            );
-            case SALDO_COMPENSADO, COMPENSADO -> log.warn(
-                    "### SAGA [{}] COMPENSANDO: origem={}, estado={} -> Próximo tópico: {}",
-                    evento.sagaId(), evento.origemEvento(), evento.estadoSaga(),
-                    transicao.proximoTopicoKafka().getTopic()
-            );
-            case REJEITADO, AGUARDANDO_RECONCILIACAO -> log.error(
-                    "### SAGA [{}] REJEITADA/RECONCILIAÇÃO: origem={}, estado={} -> Próximo tópico: {}",
-                    evento.sagaId(), evento.origemEvento(), evento.estadoSaga(),
-                    transicao.proximoTopicoKafka().getTopic()
-            );
-        }
     }
 }

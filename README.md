@@ -206,8 +206,25 @@ Evidência de redelivery:
 Breakpoint antes de enviar para o próximo tópico
 ![SAGA-RECEBIDO-PROCESSANDO](docs/assets/recebido-processando.png)<br>
 
-Aplicação 
+Kafka pausado
+![SAGA-KAFKA-PAUSADO](docs/assets/kafka-pausado.png)<br>
+![SAGA-KAFKA-LIGADO-NOVAMENTE](docs/assets/retorno-kafka.png)<br>
 
+Kafka conectado novamente à aplicação
+![SAGA-KAFKA-PAUSADO](docs/assets/kafka-conectado-novamente.png)<br>
+
+
+<i><b>Resiliência</b>: definir timeout e retry com limite/backoff para falhas transitórias, diferenciando-as de falhas
+definitivas; evitar efeitos financeiros duplicados.</i>
+
+<i><b>Persistência</b>: registrar estado e transições da Saga de modo que o status possa ser consultado após
+reinicialização.</i>
+
+<i><b>Testes</b>: incluir testes automatizados de validação, transições, compensação, duplicidade e ao menos um
+cenário de falha/timeout.</i>
+
+<i><b>Observabilidade mínima</b>: logs estruturados com identificador de correlação e de Saga, sem exposição
+de dados sensíveis.</i>
 
 ### Debitos técnicos
 

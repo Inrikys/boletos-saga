@@ -21,17 +21,20 @@ public class OrquestradorSagaConsumer {
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final String startSagaDltTopic;
     private final String baseOrquestradorDltTopic;
+    private final String fimOrquestradorDltTopic;
 
     public OrquestradorSagaConsumer(
             OrquestradorSaga orquestradorSaga,
             KafkaTemplate<String, String> kafkaTemplate,
             @Value("${app.kafka.topics.start-saga}") String startSagaTopic,
-            @Value("${app.kafka.topics.base-orchestrator}") String baseOrquestradorDltTopic
+            @Value("${app.kafka.topics.base-orchestrator}") String baseOrquestradorDltTopic,
+            @Value("${app.kafka.topics.fim-orchestrator}") String fimOrquestradorDltTopic
     ) {
         this.orquestradorSaga = orquestradorSaga;
         this.kafkaTemplate = kafkaTemplate;
         this.startSagaDltTopic = startSagaTopic + ".dlt";
         this.baseOrquestradorDltTopic = baseOrquestradorDltTopic + ".dlt";
+        this.fimOrquestradorDltTopic = fimOrquestradorDltTopic + ".dlt";
     }
 
     @KafkaListener(
@@ -39,14 +42,15 @@ public class OrquestradorSagaConsumer {
             topics = "${app.kafka.topics.start-saga}"
     )
     public void consumeStartSagaEvent(String payload, Acknowledgment ack) {
-        log.info("Evento recebido no tópico start-saga: {}", payload);
 
         SagaEvento sagaEvento;
+
         try {
             sagaEvento = SagaEventoFactory.fromJson(payload);
+            log.info("Evento recebido no tópico start-saga, sagaId: {}", sagaEvento.sagaId());
         } catch (EventoDesserializacaoException ex) {
-            log.error("Poison pill descartada no start-saga. Enviando para DLT ({}). Payload: {}",
-                    startSagaDltTopic, payload, ex);
+            log.error("Poison pill descartada no start-saga. Enviando para DLT ({}).",
+                    startSagaDltTopic, ex);
             kafkaTemplate.send(startSagaDltTopic, payload);
             ack.acknowledge();
             return;
@@ -54,12 +58,11 @@ public class OrquestradorSagaConsumer {
 
         try {
             orquestradorSaga.orquestrarSaga(sagaEvento);
+            ack.acknowledge();
         } catch (Exception e) {
             log.error("Erro inesperado, sagaId:{}", sagaEvento.sagaId(), e);
             throw new RuntimeException(e);
         }
-
-        ack.acknowledge();
     }
 
     @KafkaListener(
@@ -67,11 +70,12 @@ public class OrquestradorSagaConsumer {
             topics = "${app.kafka.topics.base-orchestrator}"
     )
     public void consumeOrchestratorEvent(String payload, Acknowledgment ack) {
-        log.info("Evento recebido no tópico base-orchestrator, payload: {}", payload);
 
         SagaEvento sagaEvento;
+
         try {
             sagaEvento = SagaEventoFactory.fromJson(payload);
+            log.info("Evento recebido no tópico start-saga, sagaId: {}", sagaEvento.sagaId());
         } catch (EventoDesserializacaoException ex) {
             log.error("Poison pill descartada no start-saga. Enviando para DLT ({}). Payload: {}",
                     baseOrquestradorDltTopic, payload, ex);
@@ -82,12 +86,11 @@ public class OrquestradorSagaConsumer {
 
         try {
             orquestradorSaga.orquestrarSaga(sagaEvento);
+            ack.acknowledge();
         } catch (Exception e) {
             log.error("Erro inesperado, sagaId:{}", sagaEvento.sagaId(), e);
             throw new RuntimeException(e);
         }
-
-        ack.acknowledge();
     }
 
     @KafkaListener(
@@ -95,15 +98,16 @@ public class OrquestradorSagaConsumer {
             topics = "${app.kafka.topics.fim-orchestrator}"
     )
     public void finalizarOrquestrador(String payload, Acknowledgment ack) {
-        log.info("Evento recebido no tópico fim-orchestrator, payload: {}", payload);
 
         SagaEvento sagaEvento;
+
         try {
             sagaEvento = SagaEventoFactory.fromJson(payload);
+            log.info("Evento recebido no tópico start-saga, sagaId: {}", sagaEvento.sagaId());
         } catch (EventoDesserializacaoException ex) {
             log.error("Poison pill descartada no start-saga. Enviando para DLT ({}). Payload: {}",
-                    baseOrquestradorDltTopic, payload, ex);
-            kafkaTemplate.send(baseOrquestradorDltTopic, payload);
+                    fimOrquestradorDltTopic, payload, ex);
+            kafkaTemplate.send(fimOrquestradorDltTopic, payload);
             ack.acknowledge();
             return;
         }
@@ -112,12 +116,11 @@ public class OrquestradorSagaConsumer {
 
         try {
             orquestradorSaga.orquestrarSaga(sagaFinalizado);
+            ack.acknowledge();
         } catch (Exception e) {
             log.error("Erro inesperado, sagaId:{}", sagaEvento.sagaId(), e);
             throw new RuntimeException(e);
         }
-
-        ack.acknowledge();
     }
 
 }
