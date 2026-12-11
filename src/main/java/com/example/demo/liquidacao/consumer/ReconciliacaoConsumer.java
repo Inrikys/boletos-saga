@@ -77,7 +77,7 @@ public class ReconciliacaoConsumer {
 
             if ("LIQUIDADO".equalsIgnoreCase(status)) {
                 log.info("Reconciliação confirmou liquidação para sagaId={}.", sagaEvento.sagaId());
-                SagaEvento eventoLiquidado = SagaEventoFactory.criarEventoBoletoLiquidado(sagaEvento);
+                SagaEvento eventoLiquidado = SagaEventoFactory.criarEventoBoletoLiquidadoConfirmadoReconciliacao(sagaEvento);
                 this.producer.enviar(eventoLiquidado);
             } else if ("PROCESSANDO".equalsIgnoreCase(status)) {
 
@@ -91,7 +91,7 @@ public class ReconciliacaoConsumer {
                 // Cenário confirmação da não liquidação
                 log.warn("Reconciliação retornou {} para sagaId={}. Encaminhando para compensação de saldo.",
                         status, sagaEvento.sagaId());
-                SagaEvento eventoFalha = SagaEventoFactory.criarEventoFalhaLiquidacao(
+                SagaEvento eventoFalha = SagaEventoFactory.criarEventoBoletoFalhaLiquidadoConfirmadoReconciliacao(
                         sagaEvento,
                         "LIQUIDACAO_INVALIDA",
                         "Liquidação inválida ou não confirmada na reconciliação: " + status

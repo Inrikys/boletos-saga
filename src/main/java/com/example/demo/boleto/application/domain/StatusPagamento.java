@@ -4,5 +4,6 @@ public enum StatusPagamento {
 
     FINALIZADO,
     PROCESSANDO,
+    CONFIRMACAO_PENDENTE,
     FALHOU
 }

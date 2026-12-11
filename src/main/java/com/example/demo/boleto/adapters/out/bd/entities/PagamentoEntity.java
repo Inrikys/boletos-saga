@@ -87,6 +87,11 @@ public class PagamentoEntity {
     }
 
 
+    public void finalizarComPendencias() {
+        this.statusPagamento = StatusPagamento.CONFIRMACAO_PENDENTE;
+    }
+
+
     public LocalDateTime getDataHoraPagamento() {
         return dataHoraPagamento;
     }

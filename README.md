@@ -50,9 +50,23 @@ Consultar Boleto - Tam 44
 
 <hr>
 
-<i><b>RF04</b> Expor API de confirmação de pagamento com header Idempotency-Key, retornando identificador de operação para acompanhamento assíncrono. </i><br><br>
+<i><b>RF04</b> Expor API de confirmação de pagamento com header Idempotency-Key, retornando identificador de operação para acompanhamento assíncrono. </i>
+### Cenários de teste RF04
+
+![RF04](docs/assets/RF04.png)
+
+<hr>
 <i><b>RF05</b> Expor API de consulta do estado da operação, com status e motivo de falha quando aplicável.</i>
 
+### Cenários de teste RF05
+Com sucesso:
+
+![RF05](docs/assets/RF05.png)
+
+Com falha:
+![RF05-FALHA](docs/assets/RF05-falha.png)
+
+<hr>
 
 <i><b>RF06</b> Implementar Saga orquestrada com validação, reserva de saldo, envio à liquidação e
 compensação de reserva em falha confirmada.</i><br>
@@ -113,7 +127,50 @@ Event sourcing:
 Pagamento:
 ![SAGA-FALHA-LIQUIDACAO-4](docs/assets/saga-falha-liquidacao-4.png)<br>
 
+### <i>Saga com timout na liquidação, mas com confirmação de conciliação</i>
+Requisição pagamento:
+![SAGA-TIMOUT-LIQUIDACAO-1](docs/assets/saga-timeout-liquidacao-1.png)<br>
+
+Requisição buscar status:
+![SAGA-TIMOUT-LIQUIDACAO-2](docs/assets/saga-timeout-liquidacao-2.png)<br>
+
+Event sourcing:
+![SAGA-TIMOUT-LIQUIDACAO-3](docs/assets/saga-timeout-liquidacao-3.png)<br>
+
+Pagamento:
+![SAGA-TIMOUT-LIQUIDACAO-4](docs/assets/saga-timeout-liquidacao-4.png)<br>
+
+### <i>Saga com timout na liquidação, mas com confirmação pendente de reconciliação</i>
+Requisição pagamento:
+![SAGA-TIMOUT-LIQUIDACAO-PENDENTE-1](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-1.png)<br>
+
+Requisição buscar status:
+![SAGA-TIMOUT-LIQUIDACAO-PENDENTE-2](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-2.png)<br>
+
+Event sourcing:
+![SAGA-TIMOUT-LIQUIDACAO-PENDENTE-3](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-3.png)<br>
+
+Pagamento:
+![SAGA-TIMOUT-LIQUIDACAO-PENDENTE-4](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-4.png)<br>
+
+### <i>Saga com timout na liquidação, mas com confirmação de falha na reconciliação</i>
+Requisição pagamento:
+![SAGA-TIMOUT-LIQUIDACAO-FALHA-CONFIRMADA-1](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-1.png)<br>
+
+Requisição buscar status:
+![SAGA-TIMOUT-LIQUIDACAO-FALHA-CONFIRMADA-2](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-2.png)<br>
+
+Event sourcing:
+![SAGA-TIMOUT-LIQUIDACAO-FALHA-CONFIRMADA-3](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-3.png)<br>
+
+Pagamento:
+![SAGA-TIMOUT-LIQUIDACAO-FALHA-CONFIRMADA-4](docs/assets/saga-timeout-liquidacao-reconciliacao-com-liquidacao-pendente-4.png)<br>
+
+
+
+
 ### Debitos técnicos
+
 
 ## Setup
 ### 1. Requisitos de Linguagem e Ferramentas
@@ -142,9 +199,6 @@ O arquivo `docker-compose.yml` provisiona toda a infraestrutura de apoio necess�
 | **`kafka`** | `apache/kafka:latest` | `9092` | Broker Apache Kafka configurado em modo KRaft (sem Zookeeper). |
 | **`redpanda-console`** | `docker.redpanda.com/vectorized/console:latest` | `8081` | Interface web para monitoramento de tópicos, mensagens e consumer groups do Kafka. |
 | **`wiremock`** | `wiremock/wiremock:3.9.1` | `8089` | Servidor de mock HTTP para simular integrações externas (mapeamentos em `./wiremock/mappings`). |
-
-> **Atenção à configuração do Banco de Dados:**
-> No `docker-compose.yml`, a variável `POSTGRES_DB` está definida como `orquestrador-db`, mas o `application.properties` aponta por padrão para o banco `postgres` (`jdbc:postgresql://localhost:5433/postgres`). Como o usuário `postgres` possui acesso ao banco padrão `postgres` criado automaticamente pela imagem oficial, a aplicação conectará normalmente.
 
 ---
 
@@ -179,6 +233,11 @@ docker compose down
 
 # Para, remove os containers E apaga os volumes (reset completo do banco de dados)
 docker compose down -v
+```
+
+```bash
+# Caso atualize o WireMock
+
 ```
 
 ---

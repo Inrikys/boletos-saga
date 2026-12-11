@@ -72,7 +72,7 @@
           "Content-Type": "application/json"
         },
         "jsonBody": {
-          "status": "LIQUIDADO"
+          "status": "LIQUIDACAO_FALHOU"
         }
       }
     }

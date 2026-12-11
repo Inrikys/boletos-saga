@@ -118,6 +118,14 @@ public final class SagaEventoFactory {
         return transicaoComMensagem(anterior, EstadoSaga.LIQUIDACAO_FALHOU, SagaStatus.FAIL, OrigemEvento.LIQUIDACAO_SERVICE, codigoErro, mensagemErro);
     }
 
+    public static SagaEvento criarEventoBoletoLiquidadoConfirmadoReconciliacao(SagaEvento anterior) {
+        return transicaoSucesso(anterior, EstadoSaga.RECONCILIACAO_CONFIMADA_LIQUIDADO, SagaStatus.SUCCESS, OrigemEvento.LIQUIDACAO_SERVICE);
+    }
+
+    public static SagaEvento criarEventoBoletoFalhaLiquidadoConfirmadoReconciliacao(SagaEvento anterior, String codigoErro, String mensagemErro) {
+        return transicaoComMensagem(anterior, EstadoSaga.RECONCILIACAO_CONFIMADA_FALHA_LIQUIDACAO, SagaStatus.FAIL, OrigemEvento.LIQUIDACAO_SERVICE, codigoErro, mensagemErro);
+    }
+
     // --- 6. ENCERRAMENTO DA SAGA ---
     public static SagaEvento finalizarSaga(SagaEvento anterior) {
 

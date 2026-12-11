@@ -45,8 +45,10 @@ public class PagamentoConsumer {
 
         if (sagaEvento.status() == SagaStatus.SUCCESS) {
             pagamento.finalizarComSucesso();
-        } else {
+        } else if (sagaEvento.status() == SagaStatus.FAIL || sagaEvento.status() == SagaStatus.COMPENSATED) {
             pagamento.finalizarComFalha();
+        } else {
+            pagamento.finalizarComPendencias();
         }
 
         pagamentoRepository.save(pagamento);
