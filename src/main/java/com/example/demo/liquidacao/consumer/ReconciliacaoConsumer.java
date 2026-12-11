@@ -2,6 +2,9 @@ package com.example.demo.liquidacao.consumer;
 
 import com.example.demo.liquidacao.producer.LiquidacaoProducer;
 import com.example.demo.shared.dto.SagaEvento;
+import com.example.demo.shared.enums.EstadoSaga;
+import com.example.demo.shared.enums.OrigemEvento;
+import com.example.demo.shared.enums.SagaStatus;
 import com.example.demo.shared.exception.EventoDesserializacaoException;
 import com.example.demo.shared.factory.SagaEventoFactory;
 import org.slf4j.Logger;
@@ -18,6 +21,9 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
+
+import java.time.Instant;
+import java.util.UUID;
 
 @Component
 public class ReconciliacaoConsumer {
@@ -48,7 +54,7 @@ public class ReconciliacaoConsumer {
     )
     @KafkaListener(
             groupId = "${spring.kafka.consumer.group-id}",
-            topics = "${app.kafka.topics.reconciliacao-pendente:saga.reconciliacao}"
+            topics = "${app.kafka.topics.reconciliacao-pendente}"
     )
     public void reconciliar(String payload, Acknowledgment ack) {
         SagaEvento sagaEvento;
@@ -67,17 +73,28 @@ public class ReconciliacaoConsumer {
                     .retrieve()
                     .body(LiquidacaoStatusResponse.class);
 
-            if (response != null && "LIQUIDADO".equalsIgnoreCase(response.status())) {
+            String status = response != null ? response.status() : null;
+
+            if ("LIQUIDADO".equalsIgnoreCase(status)) {
                 log.info("Reconciliação confirmou liquidação para sagaId={}.", sagaEvento.sagaId());
                 SagaEvento eventoLiquidado = SagaEventoFactory.criarEventoBoletoLiquidado(sagaEvento);
                 this.producer.enviar(eventoLiquidado);
-            } else {
-                log.warn("Reconciliação não confirmou liquidação para sagaId={}. Encaminhando para compensação.",
+            } else if ("PROCESSANDO".equalsIgnoreCase(status)) {
+
+                log.info("Reconciliação retornou PROCESSANDO para sagaId={}. Finalizando com status TO_RECONCILE.",
                         sagaEvento.sagaId());
+
+                SagaEvento eventoParaReconciliar = SagaEventoFactory.criarEventoAguardandoReconciliacao(sagaEvento);
+                this.producer.enviar(eventoParaReconciliar);
+
+            } else {
+                // Cenário confirmação da não liquidação
+                log.warn("Reconciliação retornou {} para sagaId={}. Encaminhando para compensação de saldo.",
+                        status, sagaEvento.sagaId());
                 SagaEvento eventoFalha = SagaEventoFactory.criarEventoFalhaLiquidacao(
                         sagaEvento,
-                        "ERRO_RECONCILIACAO",
-                        "Liquidação não confirmada na reconciliação"
+                        "LIQUIDACAO_INVALIDA",
+                        "Liquidação inválida ou não confirmada na reconciliação: " + status
                 );
                 this.producer.enviar(eventoFalha);
             }

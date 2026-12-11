@@ -6,6 +6,6 @@ public enum SagaStatus {
     PROCESSING,
     FAIL,
     TIMEOUT,
-    COMPENSATED
-
+    COMPENSATED,
+    TO_RECONCILE
 }

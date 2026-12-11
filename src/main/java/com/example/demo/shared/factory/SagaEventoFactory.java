@@ -138,7 +138,18 @@ public final class SagaEventoFactory {
                 anterior,
                 EstadoSaga.LIQUIDACAO_INDETERMINADA,
                 SagaStatus.TIMEOUT,
-                OrigemEvento.ORCHESTRATOR,
+                OrigemEvento.LIQUIDACAO_SERVICE,
+                "TIMEOUT_LIQUIDACAO",
+                "Tempo limite excedido aguardando retorno da etapa: " + anterior.estadoSaga()
+        );
+    }
+
+    public static SagaEvento criarEventoAguardandoReconciliacao(SagaEvento anterior) {
+        return transicaoComMensagem(
+                anterior,
+                EstadoSaga.AGUARDANDO_RECONCILIACAO,
+                SagaStatus.TO_RECONCILE,
+                OrigemEvento.LIQUIDACAO_SERVICE,
                 "TIMEOUT_LIQUIDACAO",
                 "Tempo limite excedido aguardando retorno da etapa: " + anterior.estadoSaga()
         );

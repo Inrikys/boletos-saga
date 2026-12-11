@@ -1,5 +1,6 @@
 package com.example.demo.boleto.adapters.in.web;
 
+import com.example.demo.boleto.adapters.in.web.response.ErroValidacaoResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -20,14 +21,8 @@ public class BoletoExceptionHandler {
                 .map(FieldError::getDefaultMessage)
                 .toList();
 
-        String mensagem = mensagens.isEmpty() ? "Requisição inválida" : mensagens.getFirst();
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new ErroValidacaoResponse(HttpStatus.BAD_REQUEST.value(), mensagem, mensagens));
+                .body(new ErroValidacaoResponse(HttpStatus.BAD_REQUEST.value(), "Requisição inválida", mensagens));
     }
 
-    public record ErroValidacaoResponse(
-            int status,
-            String mensagem,
-            List<String> erros
-    ) {}
 }
