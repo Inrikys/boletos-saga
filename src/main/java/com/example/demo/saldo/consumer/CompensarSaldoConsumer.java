@@ -84,12 +84,12 @@ public class CompensarSaldoConsumer {
 
     @DltHandler
     public void handleDlt(String payload, Acknowledgment ack) {
-        log.error("Todas as tentativas de reserva de saldo falharam. Enviando para DLT={}", dltTopic);
+        log.error("Todas as tentativas de compensação de saldo falharam. Enviando para DLT={}", dltTopic);
         SagaEvento sagaEvento = SagaEventoFactory.fromJson(payload);
         SagaEvento eventoIndisponivel = SagaEventoFactory.criarEventoFalhaReservaSaldo(
                 sagaEvento,
-                "SERVICO_SALDO_INDISPONIVEL",
-                "Serviço de saldo indisponível após todas as tentativas de retry"
+                "SERVICO_COMPENSACAO_SALDO_INDISPONIVEL",
+                "Serviço de compensacao saldo indisponível após todas as tentativas de retry"
         );
         kafkaTemplate.send(dltTopic, SagaEventoFactory.toJson(eventoIndisponivel));
         ack.acknowledge();

@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
+import org.springframework.kafka.annotation.DltHandler;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.annotation.RetryableTopic;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -75,7 +76,7 @@ public class LiquidacaoConsumer {
         } catch (ResourceAccessException e) {
             log.warn("Timeout ou ausência de resposta do liquidador para sagaId={}. Encaminhando para reconciliação.",
                     sagaEvento.sagaId(), e);
-            SagaEvento eventoTimeout = SagaEventoFactory.criarEventoTimeout(sagaEvento);
+            SagaEvento eventoTimeout = SagaEventoFactory.criarEventoLiquidacaoTimeout(sagaEvento);
             this.producer.enviar(eventoTimeout);
             ack.acknowledge();
         } catch (HttpClientErrorException e) {
@@ -88,8 +89,13 @@ public class LiquidacaoConsumer {
         }
     }
 
-    // TODO: Implementar @DltHandler para liquidação quando esgotar retries (5xx) ou timeout:
-    // diferentemente de validação/saldo, não compensar prematuramente — emitir SagaEvento de
-    // estado pendente/indeterminado (ex.: AGUARDANDO_RECONCILIACAO) para reconciliação posterior.
+    @DltHandler
+    public void handleDlt(String payload, Acknowledgment ack) {
+        log.warn("Retries de liquidação esgotados. Encaminhando para reconciliação (sem compensação prematura).");
+        SagaEvento sagaEvento = SagaEventoFactory.fromJson(payload);
+        SagaEvento eventoTimeout = SagaEventoFactory.criarEventoLiquidacaoTimeout(sagaEvento);
+        this.producer.enviar(eventoTimeout);
+        ack.acknowledge();
+    }
 
 }
